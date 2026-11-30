@@ -2880,8 +2880,15 @@ const KANA_NUM=['','いち','に','さん','よん','ご','ろく','なな','は
 const AU={ctx:null,out:null};
 function audioOn(){
   try{
-    if(!AU.ctx){ const C=window.AudioContext||window.webkitAudioContext; if(!C) return null; AU.ctx=new C(); }
-    if(AU.ctx.state!=='running') AU.ctx.resume();
+    if(AU.ctx && audioStale()){                       // iPhone：止まったまま戻らない音の仕組みは捨てて作り直す（2026-11-30）
+      try{ AU.ctx.close(); }catch(e){}
+      AU.ctx=null; AU.master=null; AU.out=null; AU.chk=null; AU.stale=false;
+    }
+    if(!AU.ctx){
+      const C=window.AudioContext||window.webkitAudioContext; if(!C) return null; AU.ctx=new C();
+      AU.ctx.onstatechange=()=>{ if(AU.ctx && AU.ctx.state==='interrupted') AU.stale=true; };
+    }
+    if(AU.ctx.state!=='running'){ const p=AU.ctx.resume(); if(p&&p.catch) p.catch(()=>{ AU.stale=true; }); }
     if(!AU.master){                                   // 大きめにしても音が割れないように軽く抑える
       const k=AU.ctx.createDynamicsCompressor(); k.threshold.value=-8; k.knee.value=6; k.ratio.value=12; k.attack.value=0.003; k.release.value=0.15;
       k.connect(AU.ctx.destination); AU.master=k;
@@ -2912,8 +2919,25 @@ function iosUnmute(){
     if(AU.mute.paused){ const p=AU.mute.play(); if(p&&p.catch) p.catch(()=>{}); }
   }catch(e){}
 }
-// iPhone は電話・ほかのアプリ・画面ロックのあとで音が止まった（interrupted）ままになるので、次に触ったときに戻す
-document.addEventListener('pointerdown',()=>{ if(AU.ctx && AU.ctx.state!=='running') audioOn(); },true);
+/* iPhone は電話・ほかのアプリ・画面ロック・タブを長く開きっぱなしのあとで、音の仕組みが止まったまま
+   （interrupted、または running と言いながら時計が進まない）になり、resume() しても戻らないことがある
+   （2026-11-30 持ち主「また携帯から音が鳴らない」・推定）。触ったときに確かめ、止まっていたら作り直す。
+   作り直しは指で触っている間（userActivation）だけ。そうでないと新しい仕組みも止まったまま生まれる */
+function audioStale(){
+  const c=AU.ctx; if(!c) return false;
+  const tap=!navigator.userActivation || navigator.userActivation.isActive;
+  if(!tap) return false;
+  if(c.state==='closed' || c.state==='interrupted' || AU.stale) return true;
+  const w=performance.now()/1000, ct=c.currentTime, k=AU.chk; AU.chk={w,ct};
+  if(c.state==='running' && k && w-k.w>1 && ct-k.ct<0.05 && !document.hidden) return true;   // 時計が止まっている
+  if(c.state==='suspended' && AU.ran) return true;  // 一度鳴ったのに止められている
+  return false;
+}
+function audioWake(){ if(!AU.ctx || AU.ctx.state!=='running' || AU.stale) audioOn(); }
+// 押したときの種類によって iPhone が音を許すかが違うので、3つとも見る
+['pointerdown','touchend','click'].forEach(ev=>document.addEventListener(ev,audioWake,true));
+setInterval(()=>{ const c=AU.ctx; if(c && c.state==='running' && !document.hidden){ AU.ran=true; if(!AU.chk) AU.chk={w:performance.now()/1000, ct:c.currentTime}; } },2000);
+document.addEventListener('visibilitychange',()=>{ if(document.hidden) AU.chk=null; });
 // drop everything already queued (used when stopping / skipping)
 function audioCut(keep){
   if(AU.out){ try{ AU.out.disconnect(); }catch(e){} AU.out=null; }
@@ -5831,10 +5855,12 @@ goHome();
    Version check — 古い保存済みの画面が出ていたら、新しい版に切り替える
    （GitHub Pages は更新後しばらく古い版を返すことがあるため）
    ============================================================ */
-const APP_VER='2026-11-20 12:43';   // 更新のたびにこの日時を書き換える
+const APP_VER='2026-11-30 15:50';   // 更新のたびにこの日時を書き換える
 $('appVer').textContent='更新 '+APP_VER;
-(function checkVer(){
+let VER_AT=Date.now();
+function checkVer(){
   if(location.protocol==='file:') return;
+  VER_AT=Date.now();
   fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'})
     .then(r=>r.ok?r.text():'')
     .then(t=>{
@@ -5847,7 +5873,13 @@ $('appVer').textContent='更新 '+APP_VER;
         location.replace(location.pathname+'?v='+encodeURIComponent(m[1]));
       }
     }).catch(()=>{});
-})();
+}
+checkVer();
+// スマホはタブを何日も開きっぱなしにするので、戻ってきたときにも確かめる（トレーニング中は切り替えない・2026-11-30）
+document.addEventListener('visibilitychange',()=>{
+  if(document.visibilityState!=='visible' || Date.now()-VER_AT<5*60*1000) return;
+  const on=document.querySelector('.screen.on'); if(on && on.id==='home') checkVer();
+});
 </script>
 </body>
 </html>
