@@ -1,9 +1,9 @@
 {
- "updated": "2026-11-20T17:05",
+ "updated": "2026-12-15T16:25",
  "voices": {
   "kore": {
    "ready": false,
-   "count": 275,
+   "count": 281,
    "total": 278,
    "ver": 1
   },
