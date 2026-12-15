@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T16:29",
+ "updated": "2026-12-15T16:59",
  "voices": {
   "kore": {
    "ready": true,
@@ -8,32 +8,32 @@
    "ver": 1
   },
   "aoede": {
-   "ready": true,
-   "count": 278,
+   "ready": false,
+   "count": 266,
    "total": 278,
    "ver": 1
   },
   "leda": {
-   "ready": true,
-   "count": 278,
+   "ready": false,
+   "count": 255,
    "total": 278,
    "ver": 1
   },
   "despina": {
-   "ready": true,
-   "count": 278,
+   "ready": false,
+   "count": 264,
    "total": 278,
    "ver": 1
   },
   "sulafat": {
-   "ready": true,
-   "count": 278,
+   "ready": false,
+   "count": 276,
    "total": 278,
    "ver": 1
   },
   "charon": {
-   "ready": true,
-   "count": 278,
+   "ready": false,
+   "count": 269,
    "total": 278,
    "ver": 1
   }
