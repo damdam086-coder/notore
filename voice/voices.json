@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T16:59",
+ "updated": "2026-12-15T17:01",
  "voices": {
   "kore": {
    "ready": true,
@@ -15,7 +15,7 @@
   },
   "leda": {
    "ready": false,
-   "count": 255,
+   "count": 270,
    "total": 278,
    "ver": 2
   },
