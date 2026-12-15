@@ -8,34 +8,34 @@
    "ver": 1
   },
   "aoede": {
-   "ready": false,
-   "count": 266,
+   "ready": true,
+   "count": 278,
    "total": 278,
-   "ver": 1
+   "ver": 2
   },
   "leda": {
    "ready": false,
    "count": 255,
    "total": 278,
-   "ver": 1
+   "ver": 2
   },
   "despina": {
    "ready": false,
    "count": 264,
    "total": 278,
-   "ver": 1
+   "ver": 2
   },
   "sulafat": {
    "ready": false,
    "count": 276,
    "total": 278,
-   "ver": 1
+   "ver": 2
   },
   "charon": {
    "ready": false,
    "count": 269,
    "total": 278,
-   "ver": 1
+   "ver": 2
   }
  }
 }
