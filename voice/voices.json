@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T17:05",
+ "updated": "2026-12-15T17:06",
  "voices": {
   "kore": {
    "ready": true,
@@ -33,7 +33,7 @@
   },
   "charon": {
    "ready": false,
-   "count": 269,
+   "count": 275,
    "total": 278,
    "ver": 2
   }
