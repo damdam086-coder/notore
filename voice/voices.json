@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T16:27",
+ "updated": "2026-12-15T16:28",
  "voices": {
   "kore": {
    "ready": false,
@@ -27,7 +27,7 @@
   },
   "sulafat": {
    "ready": false,
-   "count": 273,
+   "count": 281,
    "total": 278,
    "ver": 1
   },
