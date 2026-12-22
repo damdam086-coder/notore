@@ -1536,7 +1536,7 @@ function openSettings(){
   pickSeg('sVolSfx',v=>{ setSave('vol-sfx',v); audioOn(); const t=now()+0.03; SND.accent(t); SND.click(t+0.45); SND.click(t+0.9); });
   pickSeg('sTheme',v=>{ setSave('theme',v); themeApply(v); });
   $('projToggle').onclick=()=>projSet(!document.body.classList.contains('proj'),true);
-  voiceRowRender(); voxManifest();
+  voiceRowRender();
   show('settings','設定','');
 }
 $('setBtn').innerHTML=ICON.gear+'<span>設定</span>';
@@ -2894,7 +2894,7 @@ function audioOn(){
       k.connect(AU.ctx.destination); AU.master=k;
     }
     if(!AU.out){ AU.out=AU.ctx.createGain(); AU.out.connect(AU.master); }
-    voxDecode(); iosUnmute();
+    iosUnmute();
     // iOS: a silent blip inside the tap unlocks output
     const b=AU.ctx.createBuffer(1,1,22050), s=AU.ctx.createBufferSource(); s.buffer=b; s.connect(AU.out); s.start(0);
   }catch(e){ return null; }
@@ -2973,11 +2973,12 @@ const SND={
 };
 
 /* ---- voice ----
-   まずは録音した声（voice/*.mp3）を Web Audio で鳴らす。ブラウザの読み上げ機能は
-   ブラウザによって鳴らない（Brave など）ので、録音が読めないときだけ代わりに使う。 */
+   録音した声を Web Audio で鳴らす。1人ぶんの声は1つの束（voice/pack/<id>.bin）で、まるごと1回で読む。
+   2026-12-22：前は言葉ごとに約280個を読み、まだ無い言葉だけ別の声で話していたので「はちだけ別人」「はじめますだけ AI っぽい」が起きた。
+   いまは、選んだ声の言葉が無くても別の声を混ぜない。束がどうしても読めないときだけ、全部の言葉をまとめて代わりの声にする。 */
 const VOX_MAP={'はじめます':'hajime','吐きます':'haku','止めます':'tomeru','吸います':'suu','おわりです。ふつうの呼吸に戻しましょう':'owari','休憩':'kyukei','逆回し':'gyaku','おつかれさまでした':'otsukare','足首回し':'ankle','肩回し':'shoulder','手首回し':'wrist','腕回し':'arm','股関節回し':'hip','腰回し':'waist','ひざ回し':'knee','いち':'n1','に':'n2','さん':'n3','よん':'n4','ご':'n5','ろく':'n6','なな':'n7','はち':'n8','きゅう':'n9','じゅう':'n10','11':'n11','12':'n12','13':'n13','14':'n14','15':'n15','16':'n16','17':'n17','18':'n18','19':'n19','20':'n20','21':'n21','22':'n22','23':'n23','24':'n24','25':'n25','26':'n26','27':'n27','28':'n28','29':'n29','30':'n30','5秒':'s5','10秒':'s10','15秒':'s15','20秒':'s20','30秒':'s30','40秒':'s40','50秒':'s50','60秒':'s60','70秒':'s70','80秒':'s80','90秒':'s90','1拍で1周':'b1','2拍で1周':'b2','3拍で1周':'b3','4拍で1周':'b4','5拍で1周':'b5','6拍で1周':'b6','7拍で1周':'b7','8拍で1周':'b8','9拍で1周':'b9','10拍で1周':'b10','11拍で1周':'b11','12拍で1周':'b12','この呼吸で終わりです':'konokokyu','1分経過':'m1','2分経過':'m2','3分経過':'m3','4分経過':'m4','5分経過':'m5','6分経過':'m6','7分経過':'m7','8分経過':'m8','9分経過':'m9','10分経過':'m10','残り1分です':'r1','残り2分です':'r2','残り3分です':'r3','残り4分です':'r4','残り5分です':'r5','残り6分です':'r6','残り7分です':'r7','残り8分です':'r8','残り9分です':'r9','あか':'c_red','きいろ':'c_yellow','みどり':'c_green','あお':'c_blue','しろ':'c_white','オレンジ':'c_orange','むらさき':'c_purple','ピンク':'c_pink','みずいろ':'c_sky','おわりです':'owari2','1秒':'s1','2秒':'s2','3秒':'s3','4秒':'s4','6秒':'s6','7秒':'s7','8秒':'s8','9秒':'s9','11秒':'s11','12秒':'s12','13秒':'s13','14秒':'s14','16秒':'s16','17秒':'s17','18秒':'s18','19秒':'s19','21秒':'s21','22秒':'s22','23秒':'s23','24秒':'s24','25秒':'s25','26秒':'s26','27秒':'s27','28秒':'s28','29秒':'s29','左右ジャンプ':'st_lr','前後ジャンプ':'st_fb','右足ケンケン':'st_hopR','左足ケンケン':'st_hopL','グーパー':'st_gupa','開く・クロス':'st_cross','イン・イン・アウト・アウト':'st_inout','右足2歩・戻る':'st_walk2','シンコペーション':'st_sync','3拍子ステップ':'st_waltz','ランダム':'st_rand','レベル1':'lv1','レベル2':'lv2','レベル3':'lv3','レベル4':'lv4','レベル5':'lv5','レベル6':'lv6','レベル7':'lv7','レベル8':'lv8','レベル9':'lv9','レベル10':'lv10','難問です':'nanmon','矢印と同じ方向を向きます':'r_ar_same','矢印と反対の方向を向きます':'r_ar_anti','矢印の色で向きが変わります':'r_ar_color','暗算もします':'r_math_too','数字を覚えてそのまま答えます':'r_num','数字を覚えて逆から答えます':'r_num_rev','文字を読みます':'r_st_read','インクの色を答えます':'r_st_color','一覧を順番にインクの色で答えます':'r_st_grid','背景の色でルールが変わります':'r_st_cell','音に合わせて大きく回します':'r_mv_metro','秒数のあいだ回し続けます':'r_mv_sec','音と秒数に合わせて回します':'r_mv_mix','左右で違う形をまねします':'r_hd','カチッという音で左右を入れ替えます':'r_hd_swap','数字の場所を覚えて1から順に押します':'r_mem','画面の色が変わるのを見ていましょう':'r_cd_color','お題の数を数えながら見ます':'r_cd_quiz','数字を頭の中で計算します':'r_cd_math','クリアです':'clear','難問クリアです':'clear10','次は':'tsugiwa','チャレンジしましょう':'challenge','もう一度チャレンジしましょう':'again','音を聴いて鍵盤で答えます':'r_ear','音を聴いて同じ高さで声を出します':'r_sing','ドレミ以外の音も出ます':'r_ear_chr','くろ':'c_black','Red':'e_red','Blue':'e_blue','Yellow':'e_yellow','Green':'e_green','White':'e_white','Black':'e_black','Orange':'e_orange','Purple':'e_purple','Pink':'e_pink','Light blue':'e_sky','One':'e_n1','Two':'e_n2','Three':'e_n3','Four':'e_n4','Five':'e_n5','Six':'e_n6','Seven':'e_n7','Eight':'e_n8','Nine':'e_n9','Ten':'e_n10','くろは足します':'m_black_add','くろは引きます':'m_black_sub','くろの数字だけ足します':'m_black_only','くろと':'m_black_to','あかは足します':'m_red_add','あかは引きます':'m_red_sub','あかの数字だけ足します':'m_red_only','あかと':'m_red_to','みどりは足します':'m_green_add','みどりは引きます':'m_green_sub','みどりの数字だけ足します':'m_green_only','みどりと':'m_green_to','あおは足します':'m_blue_add','あおは引きます':'m_blue_sub','あおの数字だけ足します':'m_blue_only','あおと':'m_blue_to','きいろは足します':'m_yellow_add','きいろは引きます':'m_yellow_sub','きいろの数字だけ足します':'m_yellow_only','きいろと':'m_yellow_to','むらさきは足します':'m_purple_add','むらさきは引きます':'m_purple_sub','むらさきの数字だけ足します':'m_purple_only','むらさきと':'m_purple_to','オレンジは足します':'m_orange_add','オレンジは引きます':'m_orange_sub','オレンジの数字だけ足します':'m_orange_only','オレンジと':'m_orange_to','からスタートします':'m_start','出てくる数字をぜんぶ足します':'m_add_all','から出てくる数字をぜんぶ引きます':'m_sub_all','ほかの色は引きます':'m_other_sub','ほかの色は無視します':'m_other_ign','偶数は足して奇数は引きます':'m_even_sub','奇数は足して偶数は引きます':'m_odd_sub','偶数だけ足して奇数は無視します':'m_even_ign','奇数だけ足して偶数は無視します':'m_odd_ign','10':'n10','40':'n40','50':'n50','60':'n60','70':'n70','80':'n80','90':'n90','100':'n100','110':'n110','120':'n120','130':'n130','140':'n140','150':'n150','160':'n160','170':'n170','180':'n180','190':'n190','200':'n200','210':'n210','220':'n220','230':'n230','240':'n240','250':'n250','260':'n260','270':'n270','280':'n280','290':'n290','300':'n300','310':'n310','320':'n320','330':'n330','340':'n340','350':'n350','360':'n360','370':'n370','380':'n380','390':'n390','400':'n400','音が鳴ったらルールが逆になります':'r_cue_flip','ほかの音は無視します':'r_cue_ign','この音です':'r_cue_this','ふっと力を抜きます':'rx_fu','はい抜きます':'rx_hai','グーッと力を入れてゆっくり力を抜いていきましょう':'rx_in1','しっかり力を抜きながらパーにしていきます':'rx_in2','両手をグーにしてグーッと力を入れてください':'rx_gg_both','右手をグーにしてグーッと力を入れてください':'rx_gg_R','左手をグーにしてグーッと力を入れてください':'rx_gg_L','左右を入れ替えていきます':'rx_xi1','片方の手をゆっくりグーにして力を入れながら':'rx_xi2','反対の手はゆっくりパーにして力を抜いていきます':'rx_xi3','それを交互に繰り返します':'rx_xi4','はい入れ替えます':'rx_xx','3秒かけて入れ替えます':'rx_xs3','5秒かけて入れ替えます':'rx_xs5','7秒かけて入れ替えます':'rx_xs7','10秒かけて入れ替えます':'rx_xs10','15秒かけて入れ替えます':'rx_xs15','20秒かけて入れ替えます':'rx_xs20','30秒かけて入れ替えます':'rx_xs30','力を抜いた感覚を味わいながら終わりましょう':'rx_fin','3秒かけて力を抜いていきます':'rx_r3','5秒かけて力を抜いていきます':'rx_r5','7秒かけて力を抜いていきます':'rx_r7','10秒かけて力を抜いていきます':'rx_r10','15秒かけて力を抜いていきます':'rx_r15','20秒かけて力を抜いていきます':'rx_r20','30秒かけて力を抜いていきます':'rx_r30','テンポに合わせて言葉をくり返します':'kz_rule'};
-const VOICE_VER='kokoro7';   // 今の声（Kokoro）を作り直したら変える（古い声が残らないように）
-// 声の種類。今の声は voice/ 直下、Gemini で作った声は voice/<id>/。どれだけ出来ているかは voice/voices.json（作る係が書く）
+const VOICE_VER='p08e23199';   // 声を作り直したら ~/notore-voice/pack.py で束を作り直す（この値も書き換わる）
+// 声の種類。元の録音は、今の声が voice/ 直下、Gemini の声が voice/<id>/
 const VOICE_SETS=[
   {id:'kokoro', n:'今の声', g:'',        dir:''},
   {id:'kore',   n:'女性1',  g:'Kore',    dir:'kore/'},
@@ -2988,43 +2989,52 @@ const VOICE_SETS=[
   {id:'charon', n:'男性',   g:'Charon',  dir:'charon/'}
 ];
 function voicePref(){ try{ const v=localStorage.getItem('notore-voice'); return VOICE_SETS.some(x=>x.id===v)?v:'kokoro'; }catch(e){ return 'kokoro'; } }
-const VOX={raw:[], buf:{}, src:[], fetched:{}, man:null, cur:voicePref()};
-// 8割できた声は先に選べる（まだ無い言葉は今の声で代わりに話す）
-const voiceReady=id=>{ if(id==='kokoro') return true; const m=VOX.man&&VOX.man.voices&&VOX.man.voices[id]; return !!m && (m.ready || m.count>=m.total*0.6); };   // 2026-11-07：言葉が172→250個に増えたので6割で選べる（足りない言葉は今の声）
+const VOX={buf:{}, src:[], load:{}, cur:voicePref(), alt:null, wait:0};   // alt＝選んだ声の束が読めなかったときの代わり（'kokoro' か 'sys'＝端末の読み上げ）
+const voxWho=()=>VOX.alt||VOX.cur;                    // いま話す人。途中で言葉ごとに変わることはない
+const VOX_FIRST=['hajime','haku','tomeru','suu','n1','n2','n3','n4','n5','n6','n7','n8','n9','n10'];   // 先に使う言葉から音に直す
+async function voxPack(id){
+  const url='voice/pack/'+id+'.bin?v='+VOICE_VER; let box=null;
+  try{ box=await caches.open('notore-voice'); const hit=await box.match(url); if(hit) return await hit.arrayBuffer(); }catch(e){}
+  for(let i=0;i<4;i++){                               // 電波が悪いときのために、間をあけて4回まで
+    try{
+      const r=await fetch(url); if(!r.ok) throw 0;
+      const a=await r.arrayBuffer();
+      if(box) try{
+        for(const k of await box.keys()) if(!k.url.endsWith('?v='+VOICE_VER)) await box.delete(k);   // 古い声は捨てる
+        await box.put(url,new Response(a.slice(0)));
+      }catch(e){}
+      return a;
+    }catch(e){ await new Promise(r=>setTimeout(r,600*(i+1))); }
+  }
+  throw new Error('voice');
+}
+function voxDecode1(dc,a){ return new Promise((ok,ng)=>{ const p=dc.decodeAudioData(a,ok,ng); if(p&&p.catch) p.catch(ng); }); }
+// 束を読んで、全部の言葉を音に直す。1つでも直せなければ、その声は使わない
 function voxFetch(id){
-  id=id||'kokoro';
-  if(VOX.fetched[id] || location.protocol==='file:') return;
-  const set=VOICE_SETS.find(v=>v.id===id); if(!set) return;
-  VOX.fetched[id]=true; VOX.buf[id]=VOX.buf[id]||{};
-  const ver=id==='kokoro'?VOICE_VER:((VOX.man&&VOX.man.voices[id]&&VOX.man.voices[id].ver)||1);
-  [...new Set(Object.values(VOX_MAP))].forEach(f=>{
-    fetch('voice/'+set.dir+f+'.mp3?v='+ver).then(r=>r.ok?r.arrayBuffer():null).then(a=>{ if(a){ VOX.raw.push([id,f,a]); voxDecode(); } }).catch(()=>{});
-  });
+  if(location.protocol==='file:') return Promise.reject();
+  return VOX.load[id]=VOX.load[id]||(async()=>{
+    const a=await voxPack(id), n=new DataView(a).getUint32(0,true), ix=JSON.parse(new TextDecoder().decode(new Uint8Array(a,4,n)));
+    const b=VOX.buf[id]={}, dc=voxDecoder();
+    const fs=[...VOX_FIRST.filter(f=>ix[f]),...Object.keys(ix).filter(f=>!VOX_FIRST.includes(f))];
+    for(let i=0;i<fs.length;i+=16) await Promise.all(fs.slice(i,i+16).map(async f=>{ const [o,l]=ix[f], s=4+n+o; b[f]=await voxDecode1(dc,a.slice(s,s+l)); }));
+    b.all=true; return b;
+  })().catch(e=>{ delete VOX.load[id]; delete VOX.buf[id]; throw e; });
 }
-// どの声が出来ているかを読み、選んでいる声を読み込む（出来ていない言葉は今の声で代わりに話す）
-function voxManifest(){
-  if(location.protocol==='file:') return;
-  fetch('voice/voices.json?t='+Date.now()).then(r=>r.ok?r.json():null).then(m=>{
-    VOX.man=m; if(VOX.cur!=='kokoro' && voiceReady(VOX.cur)) voxFetch(VOX.cur);
-    if($('vSel')) voiceRowRender();
-  }).catch(()=>{});
+function voxUse(){
+  const id=VOX.cur;
+  return voxFetch(id).then(()=>{ if(VOX.cur===id) VOX.alt=null; },
+    ()=>{ if(VOX.cur!==id) return; if(id==='kokoro'){ VOX.alt='sys'; return; }
+          return voxFetch('kokoro').then(()=>{ if(VOX.cur===id) VOX.alt='kokoro'; },()=>{ if(VOX.cur===id) VOX.alt='sys'; }); });
 }
+addEventListener('online',()=>{ if(VOX.alt) voxUse(); });
 function voiceSelect(id){
-  if(!voiceReady(id)) return;
-  VOX.cur=id; try{ localStorage.setItem('notore-voice',id); }catch(e){}
-  voiceRowRender(); voxFetch(id); audioOn();
-  // 選んだ声で「はじめます」を試しに鳴らす（読み込み待ちは少しだけ待つ）
-  let n=0; const tryPlay=()=>{ const b=VOX.buf[id]&&VOX.buf[id].hajime; if(b||n++>30){ say('はじめます',true); } else setTimeout(tryPlay,100); };
-  tryPlay();
+  VOX.cur=id; VOX.alt=null; try{ localStorage.setItem('notore-voice',id); }catch(e){}
+  voiceRowRender(); audioOn();
+  voxUse().then(()=>{ if(VOX.cur===id) say('はじめます',true); });   // 選んだ声で「はじめます」を試しに鳴らす
 }
 function voiceRowRender(){
   const el=$('vSel'); if(!el) return;
-  const eff=voiceReady(VOX.cur)?VOX.cur:'kokoro';     // 選んだ声がまだ準備中なら、今の声で話している
-  el.innerHTML=VOICE_SETS.map(v=>{
-    const ok=voiceReady(v.id), m=VOX.man&&VOX.man.voices&&VOX.man.voices[v.id];
-    const sub=ok?'':'準備中';
-    return `<button data-v="${v.id}" class="${v.id===eff?'on':''}"${ok?'':' disabled'}>${v.n}${sub?`<small>${sub}</small>`:''}</button>`;
-  }).join('');
+  el.innerHTML=VOICE_SETS.map(v=>`<button data-v="${v.id}" class="${v.id===VOX.cur?'on':''}">${v.n}</button>`).join('');
   el.querySelectorAll('button').forEach(b=>b.onclick=()=>voiceSelect(b.dataset.v));
 }
 
@@ -3035,22 +3045,13 @@ function voxDecoder(){
   if(!VOX_DEC){ try{ const O=window.OfflineAudioContext||window.webkitOfflineAudioContext; if(O) VOX_DEC=new O(1,1,24000); }catch(e){} }
   return VOX_DEC;
 }
-function voxDecode(){
-  const dc=voxDecoder(); if(!dc) return;
-  VOX.raw.splice(0).forEach(([id,f,a])=>{
-    try{
-      const p=dc.decodeAudioData(a,b=>{ (VOX.buf[id]=VOX.buf[id]||{})[f]=b; },()=>{});
-      if(p&&p.catch) p.catch(()=>{});
-    }catch(e){}
-  });
-}
-const voxReady=()=>Object.keys(VOX.buf.kokoro||{}).length>0 || Object.keys(VOX.buf[VOX.cur]||{}).length>0;
-function voxStop(){ VOX.src.forEach(s=>{ try{ s.stop(); }catch(e){} }); VOX.src=[]; }
+const voxReady=()=>{ const b=VOX.buf[voxWho()]; return !!b && Object.keys(b).length>=VOX_FIRST.length; };
+function voxBufs(text){ const b=VOX.buf[voxWho()]||{}; return text.split('、').map(p=>b[VOX_MAP[p.trim()]]); }
+function voxStop(){ VOX.wait++; VOX.src.forEach(s=>{ try{ s.stop(); }catch(e){} }); VOX.src=[]; }
 // 「足首回し、10秒」のように「、」で区切った部品を順に鳴らす。全部そろっていなければ false
 function voxSay(text,cut){
   if(!AU.ctx||!AU.out) return false;
-  const cur=VOX.buf[VOX.cur]||{}, base=VOX.buf.kokoro||{};
-  const bufs=text.split('、').map(p=>{ const f=VOX_MAP[p.trim()]; return cur[f]||base[f]; });   // 選んだ声に無い言葉は今の声で
+  const bufs=voxBufs(text);
   if(!bufs.length || bufs.some(b=>!b)) return false;
   if(cut) voxStop();
   const gaps=text.split('、').map(p=>/^から/.test(p.trim()));   // 「50、からスタートします」は間を詰める
@@ -3063,14 +3064,21 @@ function voxSay(text,cut){
   });
   return t-AU.ctx.currentTime;                     // 声が鳴り終わるまでの秒数
 }
-voxFetch('kokoro'); voxManifest();
+voxUse();
 
 const SAY={ok:'speechSynthesis' in window, voice:null};
 function pickVoice(){ try{ SAY.voice=speechSynthesis.getVoices().find(v=>/^ja/i.test(v.lang))||null; }catch(e){} }
 if(SAY.ok){ pickVoice(); try{ speechSynthesis.addEventListener('voiceschanged',pickVoice); }catch(e){} }
 function say(text,cut){
   if(!text || !text.trim()){ if(SAY.ok) try{ speechSynthesis.speak(new SpeechSynthesisUtterance(' ')); }catch(e){} return; }
+  if(!AU.out) audioOn();
   const d=voxSay(text,cut); if(d) return d;
+  if(voxWho()!=='sys' && location.protocol!=='file:'){       // 声の束をまだ読んでいる：別の声では言わず、すぐ読めたら言う
+    if(cut) voxStop();
+    const my=VOX.wait, t0=performance.now(), late=()=>{ if(VOX.wait!==my || performance.now()-t0>1200) return; if(!voxSay(text,false)) setTimeout(late,60); };
+    if(!(VOX.buf[voxWho()]||{}).all) setTimeout(late,60); else console.warn('声が無い言葉:',text);
+    return text.length*0.14;
+  }
   if(!SAY.ok) return 0;
   try{
     if(cut) speechSynthesis.cancel();
@@ -3080,7 +3088,7 @@ function say(text,cut){
   return text.length*0.14;                         // 読み上げ機能のときはおおよその長さ
 }
 function sayStop(){ voxStop(); if(SAY.ok) try{ speechSynthesis.cancel(); }catch(e){} }
-const canSpeak=()=>voxReady()||SAY.ok;
+const canSpeak=()=>voxReady()||(SAY.ok&&(voxWho()==='sys'||location.protocol==='file:'));
 
 /* ---- keep the screen on while exercising ---- */
 let WL=null;
@@ -3814,8 +3822,7 @@ function relaxSeq(c){
 }
 // 鳴らさずに声の長さを測る（録音が無いときはおおよそ）
 function voxDur(text){
-  const cur=VOX.buf[VOX.cur]||{}, base=VOX.buf.kokoro||{}, ps=text.split('、');
-  const bufs=ps.map(p=>{ const f=VOX_MAP[p.trim()]; return cur[f]||base[f]; });
+  const ps=text.split('、'), bufs=voxBufs(text);
   if(!bufs.length || bufs.some(b=>!b)) return text.length*0.14;
   return bufs.reduce((s,b,i)=>s+b.duration+(i<bufs.length-1?(/^から/.test(ps[i+1].trim())?0.02:0.12):0),0.01);
 }
@@ -5855,7 +5862,7 @@ goHome();
    Version check — 古い保存済みの画面が出ていたら、新しい版に切り替える
    （GitHub Pages は更新後しばらく古い版を返すことがあるため）
    ============================================================ */
-const APP_VER='2026-12-15 17:40';   // 更新のたびにこの日時を書き換える
+const APP_VER='2026-12-22 10:44';   // 更新のたびにこの日時を書き換える
 $('appVer').textContent='更新 '+APP_VER;
 let VER_AT=Date.now();
 function checkVer(){
