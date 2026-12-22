@@ -733,6 +733,7 @@ body.proj .hud{font-size:15px}
 .floor.lr{grid-template-columns:1fr 12px 1fr}
 .floor.fb{grid-template-rows:1fr 12px 1fr}
 .floor.box{grid-template-columns:1fr 1.3fr 1fr}
+.floor.sq{grid-template:1fr 1fr / 1fr 1fr;gap:12px;background:var(--text)} .floor.sq .zone b{font-size:clamp(30px,9vmin,84px)}
 .floor .zone{display:grid;place-items:center;background:var(--surface-2);transition:background .08s;text-align:center}
 .floor .zone i{font-style:normal;color:var(--text-3);font-size:15px;font-weight:600;opacity:.6}
 .floor .zone.on{background:var(--accent);color:#fff}
@@ -2116,7 +2117,7 @@ function renderCustom(t){
       ${rowToggle('種目ごとにだんだん速く（+5）','jSpeed',false)}
       ${rowToggle('種目の名前を声で知らせる','jVoice',true)}
       ${rowToggle('足の音（左は低く・右は高く）','jStepSnd',true)}
-      <div class="hint">床にテープやロープで線を1本（「イン・アウト」「2歩」は枠）を置きます。画面の青い場所に、音に合わせて足を着きます。下の帯は1小節の流れで、いまの1歩が光ります。</div>
+      <div class="hint">床にテープやロープで線を1本（「イン・アウト」「2歩」は枠、「四角」「4か所」は十字）を置きます。画面の青い場所に、音に合わせて足を着きます。下の帯は1小節の流れで、いまの1歩が光ります。</div>
       <div class="hint">「シンコペーション」は「タン・タン・タタ（休み）」、「3拍子ステップ」は3拍子、「ランダム」は毎小節その場で決まり、ときどき速い2歩や開く・閉じるが入ります。</div>
     </div>`;
   }
@@ -5835,10 +5836,19 @@ const STEP_DRILLS={
   walk2:{n:'右足2歩・戻る', d:'右足で枠の中を2歩進んで、2歩で戻る', lay:'fb', foot:'右足', bar:4,len:4, steps:[ST(0,'F','前'),ST(1,'F','前'),ST(2,'B','戻る'),ST(3,'B','戻る')]},
   sync :{n:'シンコペーション', d:'タン・タン・タタ（休み）のリズムで左右', lay:'lr', foot:'両足', bar:4,len:4, steps:[ST(0,'L','左'),ST(1,'R','右'),ST(2,'L','左'),ST(2.5,'R','右')]},
   waltz:{n:'3拍子ステップ', d:'3拍子で 右・左・右｜左・右・左', lay:'lr', foot:'', bar:3,len:6, steps:[ST(0,'R','右足'),ST(1,'L','左足'),ST(2,'R','右足'),ST(3,'L','左足'),ST(4,'R','右足'),ST(5,'L','左足')]},
-  rand :{n:'ランダム',      d:'左右・開く閉じるが、その場で決まる', lay:'lr', foot:'両足', bar:4,len:4, gen:true}
+  rand :{n:'ランダム',      d:'左右・開く閉じるが、その場で決まる', lay:'lr', foot:'両足', bar:4,len:4, gen:true},
+  // 2026-12-22 追加。v＝声で言う名前（録音済みの言葉だけを「、」でつなぐ。新しい言葉を使うときは7人ぶんの声を作ってから）
+  kkpa :{n:'ケン・ケン・パ', v:'右足ケンケン、グーパー', d:'片足で2回、開いて1回。右足と左足を交代', lay:'lr', foot:'', bar:4,len:8, steps:[ST(0,'R','ケン','右足'),ST(1,'R','ケン','右足'),ST(2,'OPEN','パ'),ST(4,'L','ケン','左足'),ST(5,'L','ケン','左足'),ST(6,'OPEN','パ')]},
+  hopSw:{n:'ケンケン交代',  v:'右足ケンケン、左足ケンケン', d:'右足で2回、左足で2回',      lay:'lr',  foot:'', bar:4,len:4, steps:[ST(0,'R','右足'),ST(1,'R','右足'),ST(2,'L','左足'),ST(3,'L','左足')]},
+  hopFR:{n:'右足ケンケン 前後', v:'右足ケンケン、前後ジャンプ', d:'右足だけで、線の前後を跳ぶ', lay:'fb', foot:'右足', bar:4,len:4, steps:[ST(0,'F','前'),ST(1,'B','後'),ST(2,'F','前'),ST(3,'B','後')]},
+  hopFL:{n:'左足ケンケン 前後', v:'左足ケンケン、前後ジャンプ', d:'左足だけで、線の前後を跳ぶ', lay:'fb', foot:'左足', bar:4,len:4, steps:[ST(0,'F','前'),ST(1,'B','後'),ST(2,'F','前'),ST(3,'B','後')]},
+  gupaF:{n:'前後グーパー',  v:'前後ジャンプ、グーパー', d:'足を前後に開く・閉じる',        lay:'fb',  foot:'両足', bar:4,len:4, steps:[ST(0,'OPEN','開く'),ST(1,'CLOSE','閉じる'),ST(2,'OPEN','開く'),ST(3,'CLOSE','閉じる')]},
+  syncF:{n:'シンコペーション 前後', v:'シンコペーション、前後ジャンプ', d:'タン・タン・タタ（休み）のリズムで前後', lay:'fb', foot:'両足', bar:4,len:4, steps:[ST(0,'F','前'),ST(1,'B','後'),ST(2,'F','前'),ST(2.5,'B','後')]},
+  sq   :{n:'四角ジャンプ',  v:'前後ジャンプ、左右ジャンプ', d:'十字の線の4か所を、ぐるっと1周', lay:'sq', foot:'両足', bar:4,len:4, steps:[ST(0,'FL','左前'),ST(1,'FR','右前'),ST(2,'BR','右後'),ST(3,'BL','左後')]},
+  rand4:{n:'ランダム 4か所', v:'ランダム、よん', d:'十字の線の4か所。次の場所はその場で決まる', lay:'sq', foot:'両足', bar:4,len:4, gen:true}
 };
-const STEP_SHORT={L:'左',R:'右',F:'前',B:'後',OPEN:'開',CLOSE:'閉',CROSS:'✕',IN_R:'右イ',IN_L:'左イ',OUT_R:'右ア',OUT_L:'左ア'};
-const STEP_SIDE={L:-1,R:1,IN_L:-1,OUT_L:-1,IN_R:1,OUT_R:1};     // 足の音：左は低め、右は高め
+const STEP_SHORT={L:'左',R:'右',F:'前',B:'後',OPEN:'開',CLOSE:'閉',CROSS:'✕',IN_R:'右イ',IN_L:'左イ',OUT_R:'右ア',OUT_L:'左ア',FL:'左前',FR:'右前',BL:'左後',BR:'右後'};
+const STEP_SIDE={L:-1,R:1,IN_L:-1,OUT_L:-1,IN_R:1,OUT_R:1,FL:-1,BL:-1,FR:1,BR:1};     // 足の音：左は低め、右は高め
 // ランダム：1小節ぶんを作る（ときどき8分の速い2歩、ときどき開く・閉じる）
 function stepGenBar(prevPos){
   const out=[]; let side=prevPos==='L'?'R':'L';
@@ -5848,6 +5858,14 @@ function stepGenBar(prevPos){
     out.push(ST(b,side,side==='L'?'左':'右')); side=side==='L'?'R':'L';
     if(r>0.8){ out.push(ST(b+0.5,side,side==='L'?'左':'右')); side=side==='L'?'R':'L'; }   // 8分の速い2歩目
   }
+  return out;
+}
+// 4か所のランダム：いまの場所の隣（左右か前後）へ。ときどき8分の速い2歩
+const SQ_LAB={FL:'左前',FR:'右前',BL:'左後',BR:'右後'}, SQ_NEXT={FL:['FR','BL'],FR:['FL','BR'],BL:['BR','FL'],BR:['BL','FR']};
+function stepGenSq(prev){
+  const out=[]; let p=prev;
+  const add=at=>{ p=p?pick(SQ_NEXT[p]):'FL'; out.push(ST(at,p,SQ_LAB[p])); };
+  for(let b=0;b<4;b++){ add(b); if(Math.random()>0.85) add(b+0.5); }
   return out;
 }
 let J=null;
@@ -5880,8 +5898,8 @@ function stepPlan(cfg){
     let prevPos=null;
     for(let r=0;r<reps;r++){
       const t0=t+r*D.len*spb;
-      const steps=D.gen?stepGenBar(prevPos):D.steps;
-      if(D.gen) prevPos=steps.filter(s=>s.pos==='L'||s.pos==='R').slice(-1)[0]?.pos||prevPos;
+      const steps=!D.gen?D.steps:D.lay==='sq'?stepGenSq(prevPos):stepGenBar(prevPos);
+      if(D.gen) prevPos=(D.lay==='sq'?steps:steps.filter(s=>s.pos==='L'||s.pos==='R')).slice(-1)[0]?.pos||prevPos;
       ev.push({t:t0,kind:'pat',di,steps,len:D.len});
       for(let b=0;b<D.len;b++) ev.push({t:t0+b*spb,kind:'beat',accent:b%D.bar===0,di});
       steps.forEach((s,si)=>ev.push({t:t0+s.at*spb,kind:'step',di,s,si,steps}));
@@ -5894,17 +5912,17 @@ function stepPlan(cfg){
 function stepFloor(lay,pos,foot,lab,sub){
   const on=k=>pos===k?' on':'';
   const txt=`<span class="zt"><b>${lab}</b>${(sub||foot)?`<small>${sub||foot}</small>`:''}</span>`;
+  const mid = pos==='CLOSE'||pos==='CROSS', op=pos==='OPEN', opn=`<b>${lab}</b>`;
+  const line=`<div class="fline${mid?' on':''}">${mid?`<span class="fmid">${txt}</span>`:''}</div>`;
   if(lay==='fb') return `<div class="floor fb">
-      <div class="zone${on('F')}">${pos==='F'?txt:'<i>前</i>'}</div><div class="fline"></div><div class="zone${on('B')}">${pos==='B'?txt:'<i>後</i>'}</div></div>`;
+      <div class="zone${on('F')}${op?' on':''}">${pos==='F'?txt:op?opn:'<i>前</i>'}</div>${line}<div class="zone${on('B')}${op?' on':''}">${pos==='B'?txt:op?opn:'<i>後</i>'}</div></div>`;
+  if(lay==='sq') return `<div class="floor sq">${['FL','FR','BL','BR'].map(k=>`<div class="zone${on(k)}">${pos===k?txt:`<i>${SQ_LAB[k]}</i>`}</div>`).join('')}</div>`;
   if(lay==='box') return `<div class="floor box">
       <div class="zone${on('OUT_L')}">${pos==='OUT_L'?txt:'<i>外</i>'}</div>
       <div class="zone frame${pos==='IN_R'||pos==='IN_L'?' on':''}">${pos==='IN_R'||pos==='IN_L'?txt:'<i>枠</i>'}</div>
       <div class="zone${on('OUT_R')}">${pos==='OUT_R'?txt:'<i>外</i>'}</div></div>`;
-  const mid = pos==='CLOSE'||pos==='CROSS';
   return `<div class="floor lr">
-      <div class="zone${pos==='L'||pos==='OPEN'?' on':''}">${pos==='L'?txt:pos==='OPEN'?'<b>開く</b>':'<i>左</i>'}</div>
-      <div class="fline${mid?' on':''}">${mid?`<span class="fmid">${txt}</span>`:''}</div>
-      <div class="zone${pos==='R'||pos==='OPEN'?' on':''}">${pos==='R'?txt:pos==='OPEN'?`<b>開く</b>`:'<i>右</i>'}</div></div>`;
+      <div class="zone${on('L')}${op?' on':''}">${pos==='L'?txt:op?opn:'<i>左</i>'}</div>${line}<div class="zone${on('R')}${op?' on':''}">${pos==='R'?txt:op?opn:'<i>右</i>'}</div></div>`;
 }
 function stepTimeline(steps,len,cur){
   const slots=[];
@@ -5924,7 +5942,7 @@ function runStep(cfg){
   const rows=plan.order.slice(0,8).map(k=>`<div class="prep-li"><span>${STEP_DRILLS[k].n}</span><span class="act" style="font-weight:500;font-size:12.5px">${STEP_DRILLS[k].d}</span></div>`).join('');
   veilShow($('jVeil'),`<div class="prep">
       <div class="prep-k">準備</div>
-      <div class="prep-t">床に線を1本（または枠）</div>
+      <div class="prep-t">床に${[['lr','fb'],['sq'],['box']].map((l,i)=>plan.order.some(k=>l.includes(STEP_DRILLS[k].lay))?['線を1本','十字の線','枠'][i]:'').filter(Boolean).join('・')}</div>
       <div class="prep-s">テープやロープで線を置きます。音に合わせて、画面の場所に足を着きます。左の足音は低め、右は高めの音です。各種目は「1・2・3・4」の数えのあとに始まります。</div>
       <div class="prep-list">${rows}</div>
       <div class="prep-s">すべらない場所で、無理のない高さで跳びましょう。</div>
@@ -5952,7 +5970,7 @@ function stepShow(e){
     $('jDrill').textContent=D.n; $('jDesc').textContent=D.d+(D.foot?`（${D.foot}）`:'');
     $('jIdx').textContent=`${e.di+1}/${j.plan.order.length}`; $('jBpm').textContent=e.bpm;
     $('jFloor').innerHTML=stepFloor(D.lay,'',D.foot,''); $('jTime').innerHTML=''; $('jNext').textContent='';
-    if(j.cfg.voice) say(D.n,true);
+    if(j.cfg.voice) say(D.v||D.n,true);
   }else if(e.kind==='count'){
     $('jCount').textContent=e.n; $('jCount').classList.remove('pop'); void $('jCount').offsetWidth; $('jCount').classList.add('pop');
   }else if(e.kind==='pat'){
@@ -5976,7 +5994,7 @@ function stepShow(e){
 }
 $('jStop').onclick=()=>{ if(J&&J.started){ const j=J, done=j.di+1, steps=j.steps, c=j.cfg; stopStep();
   finish({type:'step', cfg:c, title:'途中で終了', note:'おつかれさまでした', stats:[['種目',done+'つ'],['ステップ',steps+'回'],['テンポ','BPM '+c.bpm]]}); } };
-const stepAutoCfg=()=>({drills:['lr','fb','hopR','hopL','gupa','cross','inout','sync','rand'], order:'rand', count:6, bpm:80, bars:8, speedup:true, voice:true, stepSound:true});
+const stepAutoCfg=()=>({drills:['lr','fb','hopR','hopL','gupa','cross','inout','sync','rand','kkpa','hopSw','hopFR','hopFL','gupaF','syncF'], order:'rand', count:6, bpm:80, bars:8, speedup:true, voice:true, stepSound:true});
 
 /* ============================================================
    Results
@@ -6054,7 +6072,7 @@ goHome();
    Version check — 古い保存済みの画面が出ていたら、新しい版に切り替える
    （GitHub Pages は更新後しばらく古い版を返すことがあるため）
    ============================================================ */
-const APP_VER='2026-12-22 11:39';   // 更新のたびにこの日時を書き換える
+const APP_VER='2026-12-22 11:41';   // 更新のたびにこの日時を書き換える
 $('appVer').textContent='更新 '+APP_VER;
 let VER_AT=Date.now();
 function checkVer(){
