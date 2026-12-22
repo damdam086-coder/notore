@@ -5,66 +5,78 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>NoTore</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
 <style>
 /* ============================================================
    Design tokens
    ============================================================ */
 :root{
-  --bg:#f6f7f9;
+  --bg:#ffffff;
   --surface:#ffffff;
-  --surface-2:#f0f2f5;
-  --text:#15181d;
-  --text-2:#5b6472;
-  --text-3:#8b94a3;
-  --line:#e3e6ec;
-  --line-2:#d3d8e0;
-  --accent:#2f6bff;
-  --accent-soft:rgba(47,107,255,.10);
-  --ok:#1a9d5a;
-  --ng:#d94141;
-  --gold:#c8931b;
+  --surface-2:#eef4fb;
+  --text:#14284A;
+  --text-2:#4B5D73;
+  --text-3:#5d6e84;
+  --line:#DCE4EE;
+  --line-2:#c6d3e2;
+  --accent:#2C6BB8;
+  --accent-d:#245DA3;
+  --accent-soft:#E3EEF9;
+  --yel:#F5D88A;
+  --yel-t:#14284A;
+  --ok:#1a8a55;
+  --ng:#c8433c;
+  --gold:#b98412;
   --lock:#b3bac5;
 
   --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px;
   --r1:10px; --r2:14px; --r3:20px; --r4:28px;
-  --shadow:0 1px 2px rgba(16,20,28,.05), 0 8px 24px rgba(16,20,28,.05);
-  --font:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Helvetica Neue",Arial,sans-serif;
+  --shadow:none;
+  --font:"Zen Kaku Gothic New","Hiragino Sans","Helvetica Neue",Arial,sans-serif;
+  --serif:"Shippori Mincho B1","Hiragino Mincho ProN",serif;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#0e1014;
-    --surface:#171a20;
-    --surface-2:#1e222a;
-    --text:#e9edf3;
-    --text-2:#a3abb9;
-    --text-3:#78808e;
-    --line:#252a33;
-    --line-2:#333a45;
-    --accent:#5b8cff;
-    --accent-soft:rgba(91,140,255,.14);
-    --ok:#35c17c;
-    --ng:#ff6b6b;
-    --gold:#e8b93f;
+    --bg:#0f1826;
+    --surface:#0f1826;
+    --surface-2:#1a2739;
+    --text:#eef3fa;
+    --text-2:#b9c6d6;
+    --text-3:#9fb0c4;
+    --line:#26354a;
+    --line-2:#3a4c64;
+    --accent:#5e97da;
+    --accent-d:#8bb8ec;
+    --accent-soft:#1d3048;
+    --yel:#F5D88A;
+    --yel-t:#14284A;
+    --ok:#4cc58b;
+    --ng:#ff7b74;
+    --gold:#F5D88A;
     --lock:#4a5261;
-    --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+    --shadow:none;
   }
 }
 :root[data-theme="dark"]{
-    --bg:#0e1014;
-    --surface:#171a20;
-    --surface-2:#1e222a;
-    --text:#e9edf3;
-    --text-2:#a3abb9;
-    --text-3:#78808e;
-    --line:#252a33;
-    --line-2:#333a45;
-    --accent:#5b8cff;
-    --accent-soft:rgba(91,140,255,.14);
-    --ok:#35c17c;
-    --ng:#ff6b6b;
-    --gold:#e8b93f;
+    --bg:#0f1826;
+    --surface:#0f1826;
+    --surface-2:#1a2739;
+    --text:#eef3fa;
+    --text-2:#b9c6d6;
+    --text-3:#9fb0c4;
+    --line:#26354a;
+    --line-2:#3a4c64;
+    --accent:#5e97da;
+    --accent-d:#8bb8ec;
+    --accent-soft:#1d3048;
+    --yel:#F5D88A;
+    --yel-t:#14284A;
+    --ok:#4cc58b;
+    --ng:#ff7b74;
+    --gold:#F5D88A;
     --lock:#4a5261;
-    --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+    --shadow:none;
 }
 
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -740,6 +752,127 @@ body.proj .hud{font-size:15px}
 .tslot.off.has{background:var(--surface-2)}
 .tslot.now{background:var(--accent);color:#fff}
 .jnext{text-align:center;font-size:14px;color:var(--text-3);min-height:20px}
+
+/* ============================================================
+   2026-12-22 デザイン一新（姿勢と感覚の教室と同じ色・書体／Claude のキャンバスの案①）
+   ============================================================ */
+h1,h2{font-weight:600}
+.app{padding-left:20px;padding-right:20px}
+.topbar h1{font-family:var(--serif);font-size:21px;font-weight:600;letter-spacing:.04em}
+.topbar .sub:empty{display:none} .topbar{height:60px}
+body[data-scr=home] .topbar h1{font-size:27px} body[data-scr=home] .topbar .sub,body[data-scr=hub] .topbar h1,body[data-scr=hub] .topbar .sub{display:none}
+.mark{display:none;flex:none} body[data-scr=home] .mark{display:block}
+.iconbtn{width:44px;height:44px;margin-left:-12px} .iconbtn svg{width:26px;height:26px}
+.setbtn{width:48px;height:48px;padding:0;justify-content:center;border:0;background:none;margin-right:-12px}.setbtn span{display:none}.setbtn svg{width:26px;height:26px}
+.card{border-radius:14px;box-shadow:none}
+.ico2{display:block;flex:none}
+
+.scroll{overflow-x:hidden}
+/* ホーム */
+.hwarm{display:grid;grid-template-columns:1fr 1fr;border-radius:16px;background:var(--hero,#2C6BB8);color:#fff;overflow:hidden}
+.hwarm button{height:104px;padding:12px 18px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;border:0;background:none;color:#fff;font-family:var(--serif);font-size:21px;font-weight:600;letter-spacing:.06em;line-height:1.1;cursor:pointer}
+.hwarm button+button{border-left:1px solid rgba(255,255,255,.28)}
+.hgrid{display:grid;grid-template-columns:1fr 1fr;margin-top:4px!important}
+.hgrid button{height:88px;padding:10px 4px 9px 2px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;border:0;border-bottom:1px solid var(--line);background:none;font-size:17px;font-weight:700;line-height:1.2;white-space:nowrap;cursor:pointer;color:var(--text)}
+.hgrid button:nth-child(odd){border-right:1px solid var(--line)} .hgrid button:nth-child(even){padding-left:18px}
+.hgrid button:nth-last-child(-n+2){border-bottom:0}
+.hgrid .r1{display:flex;justify-content:space-between;align-items:center;width:100%;padding-right:12px}
+.hgrid .lvat{font-family:var(--serif);font-size:19px;color:var(--accent-d)} .hgrid small{font-size:14px;font-weight:500}
+.hdev{display:flex;gap:4px;border-top:1px solid var(--line);padding-top:4px}
+.hdev button{height:44px;padding:0 14px 0 0;border:0;background:none;color:var(--text-2);font-size:15px;font-weight:500;cursor:pointer}
+.hwarm button:active,.hgrid button:active,.lvbtn:active,.bropt:active{opacity:.7}
+/* 今日のノルマ */
+.goal{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.goal .gr{position:relative;width:68px;height:68px;flex:none} .goal svg{width:68px;height:68px;transform:rotate(-90deg)}
+.goal .gt{fill:none;stroke:var(--accent-soft);stroke-width:7} .goal .gb{fill:none;stroke:var(--accent);stroke-width:7;stroke-linecap:round;transition:stroke-dashoffset .8s}
+.goal.full .gb{stroke:var(--gold)}
+.goal .gp{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-size:20px;font-weight:600}
+.goal .gp small{font-size:12px}
+.goal .gx{flex:1;min-width:0;font-size:14px;font-weight:700;color:var(--text-2)} .goal .gx b{display:block;font-family:var(--serif);font-size:22px;font-weight:600;color:var(--text);line-height:1.35}
+.goal .go{flex:none;min-width:116px;height:64px;padding:0 14px;border:0;border-radius:12px;background:var(--yel);color:var(--yel-t);font-size:18px;font-weight:700;line-height:1.25;cursor:pointer} .goal .go small{display:block;font-size:13px;font-weight:700}
+/* 選ぶ画面 */
+.hhead{display:flex;align-items:center;justify-content:space-between;margin:0 0 16px}
+.hhead h2{margin:0;font-family:var(--serif);font-size:30px;font-weight:600;line-height:1.3;letter-spacing:.04em;white-space:nowrap}
+.seclbl{font-size:14px;letter-spacing:0;color:var(--accent-d);margin:20px 0 10px}
+#hubLevelsLbl{margin-top:18px}
+.card.quick{border:0;padding:0;margin:0;background:none} .quick .qt{display:none}
+.quick .btn{height:72px;padding:0 24px;border-radius:12px;font-size:19px;text-align:left}
+.lvgrid,.lvgrid.brgrid{margin-bottom:var(--s4)}
+.lvgrid{grid-template-columns:repeat(3,1fr)!important;gap:2px;border-radius:14px;overflow:hidden}
+.lvgrid.n5{grid-template-columns:repeat(2,1fr)!important}
+.lvbtn,.lvbtn.hard{position:relative;border:0!important;border-radius:0;background:var(--accent-soft);min-height:92px;color:var(--text)}
+.lvgrid.n5 .lvbtn{min-height:132px}
+.lvn,.lvbtn.hard .lvn{font-family:var(--serif);font-size:44px;font-weight:600;color:var(--text);line-height:1} .lvbtn.hard .lvn{font-size:27px}
+.lvbtn.hard{grid-column:1/-1}
+.lvbtn .dn{position:absolute;right:9px;top:9px;width:24px;height:24px;border-radius:50%;background:var(--yel);color:var(--yel-t);display:grid;place-items:center} .lvbtn .dn svg{width:15px;height:15px;stroke-width:3}
+.lvgrid.brgrid{display:flex;flex-direction:column;flex-wrap:nowrap;gap:8px;border-radius:0;overflow:visible}
+.lvgrid.brgrid.rel{display:grid;grid-template-columns:1fr 1fr!important}
+.lvgrid.brgrid.kzg{display:grid;grid-template-columns:repeat(4,1fr)!important;gap:2px;border-radius:14px;overflow:hidden}
+.bropt{border:0;border-radius:12px;background:var(--accent-soft);color:var(--text);cursor:pointer;padding:0}
+.bropt b{font-family:var(--serif);font-weight:600;line-height:1}
+.brow{height:70px;display:grid;grid-template-columns:1fr 1.2fr 1fr;align-items:center;width:100%;flex:none}
+.brow>span{display:flex;align-items:baseline;justify-content:center;gap:5px;white-space:nowrap;font-size:13px;font-weight:500} .brow>span+span{border-left:1px solid var(--line-2)}
+.brow i{font-style:normal;font-size:15px;font-weight:700;color:var(--accent-d)} .brow b{font-size:34px}
+.rdur{height:92px;display:flex;align-items:baseline;justify-content:center;gap:5px;line-height:92px;font-size:17px;font-weight:700} .rdur b{font-size:40px;line-height:92px} .rdur b.w{font-size:30px}
+.kzg .bropt{border-radius:0;height:76px;font-family:var(--serif);font-size:28px;font-weight:600}
+.mvbig{height:260px;border-radius:16px;padding:28px;background:#2C6BB8;color:#fff;display:flex;flex-direction:column;justify-content:space-between;text-align:left}
+.mvbig .bt{display:flex;align-items:center;gap:20px} .mvbig .bt i{width:24px;height:24px;border-radius:50%;background:#6FA0D8} .mvbig .bt i:first-child{width:44px;height:44px;background:var(--yel)}
+.mvbig .tx{display:flex;justify-content:space-between;align-items:flex-end;font-family:var(--serif);font-size:44px;line-height:1;font-weight:600} .mvbig svg{width:34px;height:34px}
+.parts{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:12px;background:var(--accent-soft)}
+.parts button{height:98px;padding:10px 0 11px;border:0;border-radius:9px;background:none;color:var(--text-2);display:flex;flex-direction:column;align-items:center;justify-content:space-between;font-size:16px;font-weight:500;cursor:pointer}
+.parts button svg{width:100%;max-width:112px;height:44px;display:block} .parts button.on{background:var(--pick,#fff);color:var(--text);font-weight:700;box-shadow:0 1px 4px rgba(20,40,74,.18)} .parts button.on svg{color:var(--accent)}
+/* 切り替えの帯・設定 */
+.seg{gap:4px;padding:4px;border-radius:12px;background:var(--accent-soft);justify-content:stretch}
+.seg button,.fkind .seg button,.singsex button{flex:1 1 auto;min-height:44px;padding:8px 10px;border:0;border-radius:9px;background:none;color:var(--text-2);font-size:15px;font-weight:500}
+.seg button.on{background:var(--pick,#fff);color:var(--text);font-weight:700;box-shadow:0 1px 4px rgba(20,40,74,.18)}
+.row:has(>.seg){flex-direction:column;align-items:stretch;gap:10px;padding:14px 0}
+.row .lbl{font-weight:700} .row .val{font-family:var(--serif);font-size:25px;font-weight:600;color:var(--text)}
+#hubCustom .card,#hubTop .card,#settings .card{border:0;padding-left:0;padding-right:0}
+#hubTop .seclbl{margin-top:0!important}
+input[type=range]{height:36px} input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--accent-soft)}
+input[type=range]::-webkit-slider-thumb{width:28px;height:28px;margin-top:-11px;border:2.5px solid var(--accent);box-shadow:none}
+.toggle{width:56px;height:32px} .toggle::after{width:26px;height:26px} .toggle.on::after{transform:translateX(24px)}
+.trainerhead{height:56px;padding:0;margin:0;border:0;border-top:1px solid var(--line);border-radius:0;color:var(--text)}
+.btn{border-radius:12px;min-height:56px;font-weight:700} #customStart,.lvnext,#lvNext{background:var(--yel);color:var(--yel-t);border:0;font-size:18px;min-height:64px}
+.btn.quiet{background:var(--accent-soft);color:var(--text)}
+.ver{font-size:12px}
+/* プレイ中 */
+.field{border-radius:16px} .hud{font-size:15px;color:var(--text-2);font-weight:700} .hud b{font-family:var(--serif);font-size:20px;font-weight:600}
+.prep-t{font-family:var(--serif);font-weight:600} .prep-k.lvk{color:var(--accent-d)} .prep-ex,.prep-li{background:var(--accent-soft)}
+.veil .big,.brk-num,.pulse b,.cele .mnum b,.stat .n,.bnum,.xnum,.bphase,.xphase,.mv-ex{font-family:var(--serif);font-weight:600}
+#aField:not(.colr):not(.math){background:radial-gradient(circle at 54% 50%,var(--yel) 0 37%,transparent 37.4%) center/min(100%,440px) min(100%,440px) no-repeat,var(--accent-soft);border:0}
+#aField:not(.colr):not(.math) .arrow{color:#14284A;width:min(50%,280px)} #aField:not(.colr):not(.math) .tag{color:var(--text)}
+#bField{border:0;background:none} #bFig{display:none} #bField .bwrap{width:min(84vw,48vh,420px)}
+.bwrap::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--line-2)}
+.bub,.bub.hold,.bub.in{border:0;background:#2C6BB8} .bub.hold{background:#4B7fbd}
+.btext{color:#fff} .bnum{color:#fff;font-size:min(27vw,15vh,120px);line-height:1.1;min-height:1.1em} .bphase{font-size:min(9vw,34px);letter-spacing:.1em}
+.bseg{display:flex;gap:3px;height:56px;border-radius:12px;overflow:hidden;flex:none;margin-top:8px} .bseg span{flex:1;display:grid;place-items:center;background:var(--accent-soft);color:var(--text-2);font-size:17px;font-weight:700} .bseg span.on{background:#2C6BB8;color:#fff}
+/* あとどれだけでクリアか */
+.norma{display:none;align-items:center;gap:12px;flex:none;padding:0 2px 12px} .norma.on{display:flex}
+.norma .nb{flex:1;height:12px;border-radius:6px;background:var(--accent-soft);overflow:hidden} .norma .nb i{display:block;height:100%;width:0;border-radius:6px;background:var(--accent);transition:width .4s} .norma.ok .nb i{background:var(--gold)}
+.norma b:empty{display:none}
+.norma b{flex:none;font-size:16px;font-weight:700;min-width:5.5em;text-align:right}
+/* 結果 */
+#results .card{border:0} .lvres{border:0;position:relative;padding:8px 0 16px}
+.lvres-k{font-size:17px;color:var(--accent-d)} .lvres-t{font-family:var(--serif);font-size:40px;font-weight:600;line-height:1.3} .lvres.ok .lvres-t{color:var(--text)}
+.stamp{width:132px;height:132px;margin:4px auto 6px;display:grid;place-items:center;position:relative} .stamp::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--yel)} .stamp svg{position:relative;width:72px;height:72px;stroke-width:2.6;color:#14284A}
+.lvres.ok .stamp{animation:stp .5s cubic-bezier(.2,1.5,.4,1) both} @keyframes stp{from{transform:scale(.2) rotate(-20deg);opacity:0}to{transform:none;opacity:1}}
+.lvres.no .stamp::before{background:conic-gradient(var(--accent) var(--p),var(--accent-soft) 0)} .lvres.no .stamp::after{content:"";position:absolute;inset:11px;border-radius:50%;background:var(--surface)} .lvres.no .stamp b{position:relative;z-index:1;font-family:var(--serif);font-size:34px;font-weight:600}
+.steps{display:flex;gap:5px;justify-content:center;margin:12px 0 2px} .steps i{flex:1;max-width:26px;height:10px;border-radius:5px;background:var(--accent-soft)} .steps i.on{background:var(--accent)} .steps i.new{background:var(--gold);animation:stp .6s .35s both}
+.conf{position:fixed;inset:0;pointer-events:none;z-index:80;overflow:hidden} .conf i{position:absolute;top:-24px;width:11px;height:16px;border-radius:2px;animation:cf var(--d) var(--l) cubic-bezier(.3,.1,.7,1) both}
+@keyframes cf{to{transform:translate(var(--x),105vh) rotate(var(--r))}}
+#results .goal .go{background:var(--accent-soft);color:var(--text)}
+#results .goal{margin:6px 0 12px;padding:14px;border-radius:14px;background:var(--surface-2)} #results .goal .gt{stroke:var(--line-2)}
+.lvres~.verdict,.haslv .verdict{display:none}
+.stat{background:var(--surface-2)} .grid2{padding:0 0 12px}
+@media (prefers-reduced-motion:reduce){.conf{display:none}.lvres.ok .stamp,.steps i.new{animation:none}}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--pick:#35506f;--hero:#235899}} :root[data-theme=dark]{--pick:#35506f;--hero:#235899}
+body.proj{--accent:#6aa3e6;--accent-d:#9cc4f3;--accent-soft:#16243a;--pick:#35506f} body.proj .hhead{max-width:none}
+body.proj #aField:not(.colr):not(.math){background:#000} body.proj #aField:not(.colr) .arrow{color:#fff!important;width:min(76vmin,1100px)!important}
+@media (min-width:700px){.app{max-width:600px}}
+#cTag,#cTag *{color:#fff}
+#cField.mode-num #cTag,#cField.mode-num #cTag *,#cField.mode-sound #cTag,#cField.mode-sound #cTag *{color:var(--text)}
+.xhands{width:min(84%,520px);gap:20px}
 </style>
 </head>
 <body>
@@ -747,6 +880,7 @@ body.proj .hud{font-size:15px}
 
   <div class="topbar">
     <button class="iconbtn" id="back" style="display:none" aria-label="戻る"></button>
+    <svg class="mark" aria-hidden="true" viewBox="0 0 44 32" width="44" height="32"><circle cx="28" cy="16" r="13" fill="#F5D88A"/><circle cx="16" cy="16" r="13" fill="none" stroke="var(--accent)" stroke-width="2.4"/></svg>
     <div>
       <h1 id="ttl">NoTore</h1>
       <div class="sub" id="sub">脳のトレーニング</div>
@@ -754,6 +888,8 @@ body.proj .hud{font-size:15px}
     <div class="spacer"></div>
     <button class="setbtn" id="setBtn" aria-label="設定"></button>
   </div>
+
+  <div class="norma" id="norma"><div class="nb"><i></i></div><b></b></div>
 
   <!-- ============ HOME ============ -->
   <section class="screen on" id="home">
@@ -769,6 +905,7 @@ body.proj .hud{font-size:15px}
   <!-- ============ TRAINING SETTINGS ============ -->
   <section class="screen" id="hub">
     <div class="scroll">
+      <div class="hhead"><h2 id="hubTtl"></h2><span id="hubIco"></span></div>
       <div id="hubTop"></div>
       <div class="card pad quick">
         <div class="qk">おまかせ</div>
@@ -1027,7 +1164,8 @@ body.proj .hud{font-size:15px}
         </div>
         <div class="veil" id="bVeil" style="display:none"></div>
       </div>
-      <div class="below"><div class="rem" id="bNext"></div></div>
+      <div class="bseg" id="bSeg"><span data-k="out">吐く</span><span data-k="hold">止める</span><span data-k="in">吸う</span></div>
+      <div class="below" style="display:none"><div class="rem" id="bNext"></div></div>
       <button class="btn quiet" id="bStop" style="margin-top:var(--s3)">終える</button>
     </div>
   </section>
@@ -1151,7 +1289,7 @@ const ICON={
   color : svg('<circle cx="9.25" cy="12" r="6.25"/><circle cx="14.75" cy="12" r="6.25"/>'),
   chev  : svg('<path d="M9 5l7 7-7 7"/>'),
   back  : svg('<path d="M15 5l-7 7 7 7"/>'),
-  gear  : svg('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>'),
+  gear  : svg('<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/>'),
   check : svg('<path d="M20 6.5L9.5 17 4 11.5"/>'),
   cross : svg('<path d="M6 6l12 12M18 6L6 18"/>'),
   mic   : svg('<rect x="9" y="2.75" width="6" height="11" rx="3"/><path d="M4.75 11.5a7.25 7.25 0 0 0 14.5 0"/><path d="M12 18.75V21.5"/>'),
@@ -1167,6 +1305,10 @@ const ICON={
   metro : svg('<path d="M9.5 3h5l4 18h-13z"/><path d="M7 16.5h10"/><path d="M12 16.5l4.5-9.5"/>')
 };
 // big arrow used as the stimulus
+const ART={"breath": "<path d=\"M9 23h23a5.5 5.5 0 1 0-5.3-7M9 31h33a5.5 5.5 0 1 1-5.3 7M9 39h15a4.5 4.5 0 1 1-4.3 5.8\"/>", "relax": "<path d=\"M20 34V19.5a2.6 2.6 0 0 1 5.2 0V29M25.2 29V15.6a2.6 2.6 0 0 1 5.2 0V29M30.4 29V17.6a2.6 2.6 0 0 1 5.2 0V31M35.6 31v-7.4a2.5 2.5 0 0 1 5 0V36c0 7-4.6 11.5-11 11.5-5.4 0-8.2-2.4-10.6-6.6l-4.8-8.2c-1.6-2.9 1.9-5 3.9-2.6l2.7 3.4\"/>", "dir": "<path d=\"M28 9v38M9 28h38M22 15l6-6 6 6M22 41l6 6 6-6M15 22l-6 6 6 6M41 22l6 6-6 6\"/>", "num": "<path d=\"M12 15h13L17 36M32 19.500a5.500 5.500 0 1 1 5.500 5.500a5.700 5.700 0 1 1-6 6.300M11 44h34\"/>", "stroop": "<circle cx=\"22\" cy=\"28\" r=\"13\"/><circle cx=\"34\" cy=\"28\" r=\"13\"/>", "move": "<path d=\"M22 10h12l8 36H14zM17 36h22M28 36l13-21M38.500 13l5 3\"/>", "hands": "<g transform=\"translate(-4 12) scale(.62)\" stroke-width=\"3.400\"><path d=\"M20 34V19.5a2.6 2.6 0 0 1 5.2 0V29M25.2 29V15.6a2.6 2.6 0 0 1 5.2 0V29M30.4 29V17.6a2.6 2.6 0 0 1 5.2 0V31M35.6 31v-7.4a2.5 2.5 0 0 1 5 0V36c0 7-4.6 11.5-11 11.5-5.4 0-8.2-2.4-10.6-6.6l-4.8-8.2c-1.6-2.9 1.9-5 3.9-2.6l2.7 3.4\"/></g><g transform=\"translate(60 12) scale(-.62 .62)\" stroke-width=\"3.400\"><path d=\"M20 34V19.5a2.6 2.6 0 0 1 5.2 0V29M25.2 29V15.6a2.6 2.6 0 0 1 5.2 0V29M30.4 29V17.6a2.6 2.6 0 0 1 5.2 0V31M35.6 31v-7.4a2.5 2.5 0 0 1 5 0V36c0 7-4.6 11.5-11 11.5-5.4 0-8.2-2.4-10.6-6.6l-4.8-8.2c-1.6-2.9 1.9-5 3.9-2.6l2.7 3.4\"/></g>", "pos": "<rect x=\"11\" y=\"11\" width=\"15\" height=\"15\" rx=\"3\"/><rect x=\"30\" y=\"11\" width=\"15\" height=\"15\" rx=\"3\"/><rect x=\"11\" y=\"30\" width=\"15\" height=\"15\" rx=\"3\"/><rect x=\"30\" y=\"30\" width=\"15\" height=\"15\" rx=\"3\"/><path d=\"M17 16.500l2-1v7M35 35.500a2.600 2.600 0 1 1 4.500 1.800L35 41.500h5\"/>", "flash": "<rect x=\"19\" y=\"10\" width=\"25\" height=\"35\" rx=\"4\" transform=\"rotate(9 31 28)\"/><path d=\"M17 15l-4 1a3.500 3.500 0 0 0-2.500 4.200L16 42a3.500 3.500 0 0 0 4 2.500\"/><path d=\"M32 20c-3 4-6 5.500-6 9a3.300 3.300 0 0 0 5.200 2.600L30 35h4l-.8-3.400A3.300 3.300 0 0 0 38 29c0-3.500-3-5-6-9z\"/>", "ear": "<path d=\"M21 40V15l20-4v24\"/><circle cx=\"16\" cy=\"40\" r=\"5\"/><circle cx=\"36\" cy=\"35\" r=\"5\"/><path d=\"M21 22l20-4\"/>", "sing": "<rect x=\"21.500\" y=\"9\" width=\"13\" height=\"24\" rx=\"6.500\"/><path d=\"M14 27a14 14 0 0 0 28 0M28 41v7M21 48h14\"/>", "kz": "<path d=\"M8 28c5-7 10-11 14-11 2.500 0 4 1.800 6 1.800s3.500-1.800 6-1.800c4 0 9 4 14 11-5 7.500-11 12-20 12S13 35.500 8 28zM8 28c8 1.500 13-1 20-1s12 2.500 20 1\"/>"};
+const PARTS={"both": "<g transform=\"translate(6 0) scale(1 1)\" opacity=\"1\"><path d=\"M20 34V19.5a2.6 2.6 0 0 1 5.2 0V29M25.2 29V15.6a2.6 2.6 0 0 1 5.2 0V29M30.4 29V17.6a2.6 2.6 0 0 1 5.2 0V31M35.6 31v-7.4a2.5 2.5 0 0 1 5 0V36c0 7-4.6 11.5-11 11.5-5.4 0-8.2-2.4-10.6-6.6l-4.8-8.2c-1.6-2.9 1.9-5 3.9-2.6l2.7 3.4\"/></g><g transform=\"translate(106 0) scale(-1 1)\" opacity=\"1\"><path d=\"M20 34V19.5a2.6 2.6 0 0 1 5.2 0V29M25.2 29V15.6a2.6 2.6 0 0 1 5.2 0V29M30.4 29V17.6a2.6 2.6 0 0 1 5.2 0V31M35.6 31v-7.4a2.5 2.5 0 0 1 5 0V36c0 7-4.6 11.5-11 11.5-5.4 0-8.2-2.4-10.6-6.6l-4.8-8.2c-1.6-2.9 1.9-5 3.9-2.6l2.7 3.4\"/></g>", "R": "<g transform=\"translate(84 0) scale(-1 1)\" opacity=\"1\"><path d=\"M20 34V19.5a2.6 2.6 0 0 1 5.2 0V29M25.2 29V15.6a2.6 2.6 0 0 1 5.2 0V29M30.4 29V17.6a2.6 2.6 0 0 1 5.2 0V31M35.6 31v-7.4a2.5 2.5 0 0 1 5 0V36c0 7-4.6 11.5-11 11.5-5.4 0-8.2-2.4-10.6-6.6l-4.8-8.2c-1.6-2.9 1.9-5 3.9-2.6l2.7 3.4\"/></g>", "L": "<g transform=\"translate(28 0) scale(1 1)\" opacity=\"1\"><path d=\"M20 34V19.5a2.6 2.6 0 0 1 5.2 0V29M25.2 29V15.6a2.6 2.6 0 0 1 5.2 0V29M30.4 29V17.6a2.6 2.6 0 0 1 5.2 0V31M35.6 31v-7.4a2.5 2.5 0 0 1 5 0V36c0 7-4.6 11.5-11 11.5-5.4 0-8.2-2.4-10.6-6.6l-4.8-8.2c-1.6-2.9 1.9-5 3.9-2.6l2.7 3.4\"/></g>", "alt": "<g transform=\"translate(6 0) scale(1 1)\" opacity=\"1\"><path d=\"M20 34V19.5a2.6 2.6 0 0 1 5.2 0V29M25.2 29V15.6a2.6 2.6 0 0 1 5.2 0V29M30.4 29V17.6a2.6 2.6 0 0 1 5.2 0V31M35.6 31v-7.4a2.5 2.5 0 0 1 5 0V36c0 7-4.6 11.5-11 11.5-5.4 0-8.2-2.4-10.6-6.6l-4.8-8.2c-1.6-2.9 1.9-5 3.9-2.6l2.7 3.4\"/></g><g transform=\"translate(106 0) scale(-1 1)\" opacity=\"0.3\"><path d=\"M20 34V19.5a2.6 2.6 0 0 1 5.2 0V29M25.2 29V15.6a2.6 2.6 0 0 1 5.2 0V29M30.4 29V17.6a2.6 2.6 0 0 1 5.2 0V31M35.6 31v-7.4a2.5 2.5 0 0 1 5 0V36c0 7-4.6 11.5-11 11.5-5.4 0-8.2-2.4-10.6-6.6l-4.8-8.2c-1.6-2.9 1.9-5 3.9-2.6l2.7 3.4\"/></g>", "mix": "<g transform=\"translate(6 0) scale(1 1)\" opacity=\"0.3\"><path d=\"M20 34V19.5a2.6 2.6 0 0 1 5.2 0V29M25.2 29V15.6a2.6 2.6 0 0 1 5.2 0V29M30.4 29V17.6a2.6 2.6 0 0 1 5.2 0V31M35.6 31v-7.4a2.5 2.5 0 0 1 5 0V36c0 7-4.6 11.5-11 11.5-5.4 0-8.2-2.4-10.6-6.6l-4.8-8.2c-1.6-2.9 1.9-5 3.9-2.6l2.7 3.4\"/></g><g transform=\"translate(106 0) scale(-1 1)\" opacity=\"0.3\"><path d=\"M20 34V19.5a2.6 2.6 0 0 1 5.2 0V29M25.2 29V15.6a2.6 2.6 0 0 1 5.2 0V29M30.4 29V17.6a2.6 2.6 0 0 1 5.2 0V31M35.6 31v-7.4a2.5 2.5 0 0 1 5 0V36c0 7-4.6 11.5-11 11.5-5.4 0-8.2-2.4-10.6-6.6l-4.8-8.2c-1.6-2.9 1.9-5 3.9-2.6l2.7 3.4\"/></g><path d=\"M50.500 24.500a5.500 5.500 0 1 1 8 5c-2 1.200-2.500 2.200-2.500 4.500M56 39.500v.2\" stroke-width=\"3\"/>", "cross": "<g transform=\"translate(-2 0)\"><path d=\"M18 27a4 4 0 0 1 4-4h14a5 5 0 0 1 5 5v8c0 7-4.600 11.500-11 11.500S18 43 18 36zM24 23v8M30 23v8M36 23.500V31M18 33h9a3 3 0 0 1 0 6h-4\"/></g><g transform=\"translate(114 0) scale(-1 1)\" opacity=\"1\"><path d=\"M20 34V19.5a2.6 2.6 0 0 1 5.2 0V29M25.2 29V15.6a2.6 2.6 0 0 1 5.2 0V29M30.4 29V17.6a2.6 2.6 0 0 1 5.2 0V31M35.6 31v-7.4a2.5 2.5 0 0 1 5 0V36c0 7-4.6 11.5-11 11.5-5.4 0-8.2-2.4-10.6-6.6l-4.8-8.2c-1.6-2.9 1.9-5 3.9-2.6l2.7 3.4\"/></g><path d=\"M50 24h12M58 20l4 4-4 4M62 37H50M54 33l-4 4 4 4\"/>"};
+const ARTK={arrow:'dir',num:'num',stroop:'stroop',move:'move',hands:'hands',breath:'breath',relax:'relax',mem:'pos',card:'flash',ear:'ear',sing:'sing',kz:'kz'};
+const art=(t,s,line,disc)=>ARTK[t]?`<svg class="ico2" aria-hidden="true" viewBox="0 0 56 56" width="${s}" height="${s}" fill="none" stroke="${line||'currentColor'}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="35" cy="34" r="18" fill="${disc||'var(--yel)'}" ${disc?'':'fill-opacity="var(--dop,1)"'} stroke="none"/>${ART[ARTK[t]]}</svg>`:'';
 const BIG_ARROW = `<svg class="arrow" id="aSvg" viewBox="0 0 100 100" fill="none" stroke="currentColor"
   stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><path d="M50 87V21"/><path d="M27 43L50 19l23 24"/></svg>`;
 
@@ -1230,7 +1372,7 @@ const $=id=>document.getElementById(id);
 const scr=[...document.querySelectorAll('.screen')];
 let curTrain=null;
 function show(id,title,sub){
-  scr.forEach(s=>s.classList.toggle('on',s.id===id));
+  scr.forEach(s=>s.classList.toggle('on',s.id===id)); document.body.dataset.scr=id; normaTick();
   $('back').style.display = id==='home'?'none':'grid';
   $('setBtn').style.display = id==='home'?'flex':'none';
   if(title!==undefined) $('ttl').textContent=title;
@@ -1266,10 +1408,10 @@ const AR_MATH={math:true, nrange:'n10', ncolors:['red','green','blue','yellow'],
 const LEVELS={
   arrow:[   // 2026-11-07 持ち主の指示：音の合図でルールが逆になる（同じ⇄反対・色の意味が入れ替わる）。合図以外の音（ダミー）は無視。暗算はルールの中身まで声で言う
     {t:'同じ方向・4方向・ゆっくり',                 say:'矢印と同じ方向を向きます', cfg:AR('same',4,2.0)},
-    {t:'反対を向く・4方向',                         say:'矢印と反対の方向を向きます', cfg:AR('anti',4,1.5)},
+    {t:'反対を向く・4方向',                         say:'矢印と反対の方向を向きます', cfg:AR('anti',4,1.8)},
+    {t:'色で判断・4方向',                           say:'矢印の色で向きが変わります', cfg:AR('color',4,1.8,{cols:2})},
     {t:'同じ方向・ベルが鳴ったら逆',               say:'矢印と同じ方向を向きます', cfg:AR('same',4,1.5,{cue:{sFx:'bell',sRate:0.35,noDummy:true,iv:'r36'}})},
     {t:'反対を向く・たいこで逆・ほかの音は無視',     say:'矢印と反対の方向を向きます', cfg:AR('anti',4,1.5,{cue:{sFx:'drum',sRate:0.3,iv:'r36'}})},
-    {t:'色で判断・4方向',                           say:'矢印の色で向きが変わります', cfg:AR('color',4,1.5,{cols:2})},
     {t:'同じ方向・8方向・ふえで逆・ほかの音は無視', say:'矢印と同じ方向を向きます', cfg:AR('same',8,1.2,{cue:{sFx:'whistle',sRate:0.3,iv:'r24'}})},
     {t:'色で判断・ポコポコで逆・ほかの音は無視',     say:'矢印の色で向きが変わります', cfg:AR('color',4,1.5,{cols:2,cue:{sFx:'wood',sRate:0.3,iv:'r24'}})},
     {t:'同じ方向＋暗算（ぜんぶ足す）・たいこで逆',   say:'矢印と同じ方向を向きます、暗算もします', cfg:AR('same',4,1.5,{...AR_MATH, every:3, mrule:'add_all',cue:{sFx:'drum',sRate:0.3,iv:'r36'}})},
@@ -1277,27 +1419,29 @@ const LEVELS={
     {t:'色で判断・速く＋暗算（おまかせ）・ピンポンで逆', say:'矢印の色で向きが変わります、暗算もします', cfg:AR('color',8,1.0,{...AR_MATH, cols:4, every:2, nrange:'d9', mrule:'auto', ignore:false,cue:{sFx:'pinpon',sRate:0.3,iv:'r24'}})}
   ],
   num:[
-    {t:'4桁・7秒見る',  say:'数字を覚えてそのまま答えます', cfg:{dig:4,t:7,rev:false,total:3}},
-    {t:'5桁・6秒',      say:'数字を覚えてそのまま答えます', cfg:{dig:5,t:6,rev:false,total:3}},
-    {t:'6桁・5秒',      say:'数字を覚えてそのまま答えます', cfg:{dig:6,t:5,rev:false,total:3}},
-    {t:'7桁・5秒',      say:'数字を覚えてそのまま答えます', cfg:{dig:7,t:5,rev:false,total:3}},
-    {t:'8桁・5秒',      say:'数字を覚えてそのまま答えます', cfg:{dig:8,t:5,rev:false,total:3}},
-    {t:'4桁を逆から・6秒',say:'数字を覚えて逆から答えます', cfg:{dig:4,t:6,rev:true,total:3}},
-    {t:'5桁を逆から・5秒',say:'数字を覚えて逆から答えます', cfg:{dig:5,t:5,rev:true,total:3}},
-    {t:'6桁を逆から・5秒',say:'数字を覚えて逆から答えます', cfg:{dig:6,t:5,rev:true,total:3}},
-    {t:'9桁・4秒',      say:'数字を覚えてそのまま答えます', cfg:{dig:9,t:4,rev:false,total:3}},
-    {t:'7桁を逆から・4秒',say:'数字を覚えて逆から答えます', cfg:{dig:7,t:4,rev:true,total:3}}
+    // 2026-12-22：8桁（Lv5）の次が「4桁を逆から」で急にやさしくなっていた。逆から n 桁 ≒ そのまま n+2 桁 として交互に並べ直し
+    {t:'4桁・7秒', say:'数字を覚えてそのまま答えます', cfg:{dig:4,t:7,rev:false,total:3}},
+    {t:'5桁・6秒', say:'数字を覚えてそのまま答えます', cfg:{dig:5,t:6,rev:false,total:3}},
+    {t:'4桁を逆から・6秒', say:'数字を覚えて逆から答えます', cfg:{dig:4,t:6,rev:true,total:3}},
+    {t:'6桁・5秒', say:'数字を覚えてそのまま答えます', cfg:{dig:6,t:5,rev:false,total:3}},
+    {t:'5桁を逆から・5秒', say:'数字を覚えて逆から答えます', cfg:{dig:5,t:5,rev:true,total:3}},
+    {t:'7桁・5秒', say:'数字を覚えてそのまま答えます', cfg:{dig:7,t:5,rev:false,total:3}},
+    {t:'6桁を逆から・5秒', say:'数字を覚えて逆から答えます', cfg:{dig:6,t:5,rev:true,total:3}},
+    {t:'8桁・5秒', say:'数字を覚えてそのまま答えます', cfg:{dig:8,t:5,rev:false,total:3}},
+    {t:'9桁・5秒', say:'数字を覚えてそのまま答えます', cfg:{dig:9,t:5,rev:false,total:3}},
+    {t:'7桁を逆から・4秒', say:'数字を覚えて逆から答えます', cfg:{dig:7,t:4,rev:true,total:3}}
   ],
   stroop:[
-    {t:'文字を読む・かな・ゆっくり', say:'文字を読みます',       cfg:{sc:'kana', rule:'read', iv:2.0,dur:30,sets:1}},
-    {t:'色を答える・かな・ゆっくり', say:'インクの色を答えます', cfg:{sc:'kana', rule:'color',iv:2.0,dur:30,sets:1}},
-    {t:'色を答える・漢字',           say:'インクの色を答えます', cfg:{sc:'kanji',rule:'color',iv:1.5,dur:30,sets:1}},
+    // 2026-12-22：英語（読み慣れず文字に引っぱられにくい＝やさしい）を前へ。速さは1段ずつ、一覧は字数が増える順
+    {t:'文字を読む・かな', say:'文字を読みます', cfg:{sc:'kana',rule:'read',iv:2.0,dur:30,sets:1}},
+    {t:'色を答える・English', say:'インクの色を答えます', cfg:{sc:'en',rule:'color',iv:2.0,dur:30,sets:1}},
+    {t:'色を答える・かな', say:'インクの色を答えます', cfg:{sc:'kana',rule:'color',iv:2.0,dur:30,sets:1}},
+    {t:'色を答える・漢字', say:'インクの色を答えます', cfg:{sc:'kanji',rule:'color',iv:1.5,dur:30,sets:1}},
     {t:'色を答える・漢字・少し速く', say:'インクの色を答えます', cfg:{sc:'kanji',rule:'color',iv:1.2,dur:30,sets:1}},
-    {t:'一覧で色を答える・20字',     say:'一覧を順番にインクの色で答えます', grid:true, cfg:{sc:'kanji',rule:'color',count:20,bg:'none'}},
-    {t:'色を答える・English',        say:'インクの色を答えます', cfg:{sc:'en',   rule:'color',iv:1.5,dur:30,sets:1}},
-    {t:'一覧で色を答える・30字',     say:'一覧を順番にインクの色で答えます', grid:true, cfg:{sc:'kanji',rule:'color',count:30,bg:'none'}},
-    {t:'色を答える・漢字・速く',     say:'インクの色を答えます', cfg:{sc:'kanji',rule:'color',iv:1.0,dur:30,sets:1}},
-    {t:'一覧・English・40字',        say:'一覧を順番にインクの色で答えます', grid:true, cfg:{sc:'en',rule:'color',count:40,bg:'none'}},
+    {t:'一覧・20字', say:'一覧を順番にインクの色で答えます', grid:true, cfg:{sc:'kanji',rule:'color',count:20,bg:'none'}},
+    {t:'色を答える・漢字・速く', say:'インクの色を答えます', cfg:{sc:'kanji',rule:'color',iv:1.0,dur:30,sets:1}},
+    {t:'一覧・30字', say:'一覧を順番にインクの色で答えます', grid:true, cfg:{sc:'kanji',rule:'color',count:30,bg:'none'}},
+    {t:'一覧・40字', say:'一覧を順番にインクの色で答えます', grid:true, cfg:{sc:'kanji',rule:'color',count:40,bg:'none'}},
     {t:'一覧・背景の色でルールが変わる・40字', say:'背景の色でルールが変わります', grid:true, cfg:{sc:'kanji',rule:'color',count:40,bg:'cell'}}
   ],
   move:[
@@ -1320,16 +1464,17 @@ const LEVELS={
     {t:'いろんなポーズ・BPM120',       say:'左右で違う形をまねします、カチッという音で左右を入れ替えます', cfg:{set:'all',show:'art',spd:'s58',memo:2,swap:1,  dur:30,sets:1,names:false,beep:true}}
   ],
   mem:[
-    {t:'5個・マス中', say:'数字の場所を覚えて1から順に押します', cfg:{count:5, grid:'m',after:'square',total:10}},
-    {t:'6個・マス中', say:'数字の場所を覚えて1から順に押します', cfg:{count:6, grid:'m',after:'square',total:10}},
-    {t:'7個・マス中', say:'数字の場所を覚えて1から順に押します', cfg:{count:7, grid:'m',after:'square',total:10}},
-    {t:'7個・枠だけ', say:'数字の場所を覚えて1から順に押します', cfg:{count:7, grid:'m',after:'blank',total:10}},
-    {t:'8個・マス大', say:'数字の場所を覚えて1から順に押します', cfg:{count:8, grid:'l',after:'square',total:10}},
-    {t:'8個・マス大・枠だけ', say:'数字の場所を覚えて1から順に押します', cfg:{count:8, grid:'l',after:'blank',total:10}},
-    {t:'9個・枠だけ', say:'数字の場所を覚えて1から順に押します', cfg:{count:9, grid:'l',after:'blank',total:10}},
-    {t:'10個・枠だけ', say:'数字の場所を覚えて1から順に押します', cfg:{count:10, grid:'l',after:'blank',total:10}},
-    {t:'12個・枠だけ', say:'数字の場所を覚えて1から順に押します', cfg:{count:12, grid:'l',after:'blank',total:10}},
-    {t:'14個・枠だけ', say:'数字の場所を覚えて1から順に押します', cfg:{count:14, grid:'l',after:'blank',total:10}}
+    // 2026-12-22：1段ごとに1つだけ難しくする（個数か、手がかりなしか）。14個は8割正解がほぼ無理なので 12個まで
+    {t:'4個', say:'数字の場所を覚えて1から順に押します', cfg:{count:4,grid:'m',after:'square',total:10}},
+    {t:'5個', say:'数字の場所を覚えて1から順に押します', cfg:{count:5,grid:'m',after:'square',total:10}},
+    {t:'6個', say:'数字の場所を覚えて1から順に押します', cfg:{count:6,grid:'m',after:'square',total:10}},
+    {t:'7個', say:'数字の場所を覚えて1から順に押します', cfg:{count:7,grid:'m',after:'square',total:10}},
+    {t:'7個', say:'数字の場所を覚えて1から順に押します', cfg:{count:7,grid:'m',after:'blank',total:10}},
+    {t:'8個', say:'数字の場所を覚えて1から順に押します', cfg:{count:8,grid:'l',after:'blank',total:10}},
+    {t:'9個', say:'数字の場所を覚えて1から順に押します', cfg:{count:9,grid:'l',after:'blank',total:10}},
+    {t:'10個', say:'数字の場所を覚えて1から順に押します', cfg:{count:10,grid:'l',after:'blank',total:10}},
+    {t:'11個', say:'数字の場所を覚えて1から順に押します', cfg:{count:11,grid:'l',after:'blank',total:10}},
+    {t:'12個', say:'数字の場所を覚えて1から順に押します', cfg:{count:12,grid:'l',after:'blank',total:10}}
   ],
   ear:[
     {t:'ドに向かう2音',       say:'音を聴いて鍵盤で答えます', cfg:{stage:'s1', dur:60,bgm:true}},
@@ -1345,16 +1490,17 @@ const LEVELS={
   ],
   sing:Array.from({length:10},(_,i)=>({t:'', say:'音を聴いて同じ高さで声を出します', cfg:{lvl:i+1}})),   // 中身は男性・女性で別の表（SING_LV）
   card:[
-    {t:'カラー4色・3秒ごと',               say:'画面の色が変わるのを見ていましょう', cfg:{kind:'color',timing:'fixed',iv:3,rand:'r15',dur:30,beep:false,wallColors:['red','yellow','green','blue']}},
-    {t:'カラー4色・2秒ごと',               say:'画面の色が変わるのを見ていましょう', cfg:{kind:'color',timing:'fixed',iv:2,rand:'r15',dur:30,beep:false,wallColors:['red','yellow','green','blue']}},
-    {t:'トランプ・「ハートは何回？」',     say:'お題の数を数えながら見ます', cfg:{...CARD_BASE, qk:['suit']}},
-    {t:'トランプ・「赤いスペードは何回？」',say:'お題の数を数えながら見ます', cfg:{...CARD_BASE, iv:2, qk:['colsuit']}},
-    {t:'トランプ・2つを別々に数える',      say:'お題の数を数えながら見ます', cfg:{...CARD_BASE, timing:'rand', dur:60, qk:['sep','colsuit2']}},
-    {t:'数字・暗算「ぜんぶ足す」5個',      say:'数字を頭の中で計算します', cfg:{...FNUM_BASE}},
-    {t:'数字・暗算「1色だけ足す」10個',    say:'数字を頭の中で計算します', cfg:{...FNUM_BASE, rule:'add_one', mathQ:10, iv:2}},
-    {t:'トランプ＋数字・「偶数は何回？」など',say:'お題の数を数えながら見ます', cfg:{...CARD_BASE, iv:2, dur:60, change:['suit','num','scol'], num:true, numCol:'same', qk:['even','fake','gt']}},
-    {t:'数字・暗算「足す色・引く色」10個',  say:'数字を頭の中で計算します', cfg:{...FNUM_BASE, rule:'add_sub', mathQ:10, iv:1.5}},
-    {t:'数字・暗算（全部計算）1〜13・15個',say:'数字を頭の中で計算します', cfg:{...FNUM_BASE, rule:'auto', ignore:false, nrange:'n13', mathQ:15, timing:'rand', rand:'r1'}}
+    // 2026-12-22：Lv1・2 は色を見ているだけで達成感が無く、Lv5（2つ同時に数える）の次の足し算5個がやさしかった。数える→足す→難しく の順に
+    {t:'「ハートは何回？」・ゆっくり', say:'お題の数を数えながら見ます', cfg:{...CARD_BASE, iv:3, dur:30, qk:['suit']}},
+    {t:'「ハートは何回？」', say:'お題の数を数えながら見ます', cfg:{...CARD_BASE, qk:['suit']}},
+    {t:'ぜんぶ足す・5個', say:'数字を頭の中で計算します', cfg:{...FNUM_BASE}},
+    {t:'「赤いスペードは何回？」', say:'お題の数を数えながら見ます', cfg:{...CARD_BASE, iv:2, qk:['colsuit']}},
+    {t:'1色だけ足す・7個', say:'数字を頭の中で計算します', cfg:{...FNUM_BASE, rule:'add_one', mathQ:7}},
+    {t:'2つを別々に数える', say:'お題の数を数えながら見ます', cfg:{...CARD_BASE, timing:'rand', dur:60, qk:['sep','colsuit2']}},
+    {t:'1色だけ足す・10個', say:'数字を頭の中で計算します', cfg:{...FNUM_BASE, rule:'add_one', mathQ:10, iv:2}},
+    {t:'「偶数は何回？」など', say:'お題の数を数えながら見ます', cfg:{...CARD_BASE, iv:2, dur:60, change:['suit','num','scol'], num:true, numCol:'same', qk:['even','fake','gt']}},
+    {t:'足す色・引く色・10個', say:'数字を頭の中で計算します', cfg:{...FNUM_BASE, rule:'add_sub', mathQ:10, iv:1.5}},
+    {t:'全部計算・1〜13・15個', say:'数字を頭の中で計算します', cfg:{...FNUM_BASE, rule:'auto', ignore:false, nrange:'n13', mathQ:15, timing:'rand', rand:'r1'}}
   ]
 };
 var LVNOW=null, LV_CUE=null;   // いまレベルで遊んでいるか（{t,lv}）。自分で設定・おまかせで始めたら null
@@ -1413,88 +1559,83 @@ function levelPass(r){
 function levelResult(r){
   const box=$('lvBox'); if(!box) return;
   const c=r.cfg||{};
-  if(!c.lv || r.type==='breath'){ box.style.display='none'; box.innerHTML=''; $('rAgain').textContent='もう一度'; return; }
-  const ok=levelPass(r), lv=c.lv, t=c.lvT, nx=lv+1, last=lv>=lvMax(t);
+  $('results').classList.toggle('haslv',!!c.lv && r.type!=='breath'); window.lastR=r;
+  if(!c.lv || r.type==='breath'){ const g=goalHtml(); box.style.display=g?'block':'none'; box.innerHTML=g; goalBind(box); $('rAgain').textContent='もう一度'; return; }
+  const ok=levelPass(r), lv=c.lv, t=c.lvT, nx=lv+1, last=lv>=lvMax(t), stop=r.title==='途中で終了', N=lvMax(t);
   box.style.display='block';
-  if(t==='hands' && r.title!=='途中で終了'){   // 2026-11-07 持ち主の指示：正解が判定できないので「クリア」とは言わない。自分で振り返って決める
-    box.innerHTML=`<div class="lvres ok">
-        <div class="lvres-k">${lvName(lv,t)}</div>
-        <div class="lvres-t">できましたか？</div>
-        <div class="lvres-s">${last?'うまくできたら、難問もクリアです。':'うまくできたら、次のレベルへ。'}むずかしかったら、もう一度チャレンジしましょう。</div>
-        ${!last?`<button class="btn lvnext" id="lvNext">うまくできた → レベル${nx}へ</button>`:''}
-      </div>`;
-    $('rAgain').textContent=`もう一度（レベル${lv}）`;
-    const b=$('lvNext'); if(b) b.onclick=()=>levelStart(t,nx);
-    say('おつかれさまでした',true);
-    return;
+  const steps=(neu)=>{ const a=recOf(t); return recOn()?`<div class="steps" aria-label="クリア ${a.length}/${N}">${Array.from({length:N},(_,i)=>`<i class="${neu&&i+1===lv?'new':a.includes(i+1)?'on':''}"></i>`).join('')}</div>`:''; };
+  const nextBtn=t=>!last?`<button class="btn lvnext" id="lvNext">${t}</button>`:'';
+  $('rAgain').textContent='もう一度';
+  const bind=()=>{ const b=$('lvNext'); if(b) b.onclick=()=>{ if(t==='hands') recClear(t,lv); levelStart(t,nx); }; goalBind(box); };
+  if(t==='hands' && !stop){   // 2026-11-07 持ち主の指示：正解が判定できないので「クリア」とは言わない。自分で振り返って決める
+    box.innerHTML=`<div class="lvres"><div class="lvres-k">${lvName(lv,t)}</div><div class="lvres-t">できましたか？</div>${steps()}${nextBtn(`うまくできた → レベル${nx}へ`)}</div>${goalHtml()}`;
+    bind(); say('おつかれさまでした',true); return;
   }
-  box.innerHTML=`<div class="lvres ${ok?'ok':''}">
-      <div class="lvres-k">${lvName(lv,t)}</div>
-      <div class="lvres-t">${ok?(last?'難問クリア！':'クリア！'):'もう一度チャレンジしましょう'}</div>
-      ${ok&&!last?`<button class="btn lvnext" id="lvNext">レベル${nx}にチャレンジ</button>`:''}
-    </div>`;
-  $('rAgain').textContent=`もう一度（レベル${lv}）`;
-  const b=$('lvNext'); if(b) b.onclick=()=>levelStart(t,nx);
-  say(ok?(last?'難問クリアです、おつかれさまでした':`クリアです、次は、レベル${nx}、チャレンジしましょう`):'もう一度チャレンジしましょう',true);
+  if(ok){
+    const neu=recClear(t,lv);
+    box.innerHTML=`<div class="lvres ok"><div class="stamp">${ICON.check}</div><div class="lvres-k">${lvName(lv,t)}</div><div class="lvres-t">${last?'難問クリア！':'クリア！'}</div>${steps(neu)}${nextBtn(`レベル${nx} へ`)}</div>${goalHtml()}`;
+    confetti(); audioOn(); [523,659,784,1047].forEach((f,i)=>tone(now()+0.02+i*0.09,f,0.28,0.3));
+  }else{
+    const s=NORMA[t], need=s?s[1](c):0, got=(r.celebrate?r.celebrate.hits:(r.log||[]).filter(l=>l.ok).length), pc=s?Math.min(99,Math.round(got/need*100)):0;
+    box.innerHTML=`<div class="lvres no">${s&&!stop?`<div class="stamp" style="--p:${pc}%"><b>${pc}%</b></div>`:''}<div class="lvres-k">${lvName(lv,t)}</div><div class="lvres-t">${s&&!stop&&need>got?`あと${need-got}問でクリア`:'もう一度！'}</div>${steps()}</div>${goalHtml()}`;
+  }
+  bind();
+  setTimeout(()=>{ if($('results').classList.contains('on')&&window.lastR===r) say(ok?(last?'難問クリアです、おつかれさまでした':`クリアです、次は、レベル${nx}、チャレンジしましょう`):'もう一度チャレンジしましょう',true); },ok?420:0);
 }
 // ホーム・各トレーニングの画面
 function levelHubRender(t){
   const lv=$('hubLevels'), isL=LEVEL_TRAININGS.includes(t);
   document.querySelector('#hub .quick').style.display = (t==='hands'||t==='breath'||t==='relax'||t==='card'||t==='move'||t==='kz') ? 'none' : '';   // 手まね・呼吸・フラッシュは「設定なしで始める」を出さない（2026-11-07 持ち主の指示）
-  $('hubLevelsLbl').textContent = t==='breath' ? 'リズムを選んではじめる' : 'レベルを選んでチャレンジ';
+  $('hubLevelsLbl').textContent = 'レベル';
   lv.classList.toggle('brgrid', t==='breath');
-  lv.classList.toggle('rxgrid', t==='relax'||t==='kz');
+  lv.classList.toggle('rel', t==='relax'); lv.classList.toggle('kzg', t==='kz'); lv.classList.toggle('n5', t==='hands');
+  $('hubLevelsLbl').style.display=(t==='breath'||t==='move')?'none':'';
   if(t==='move'){
     $('hubLevelsWrap').style.display='block'; $('trainerHead').style.display='flex'; $('customLbl').style.display='none'; $('hubLevelsSex').innerHTML='';
-    lv.classList.add('brgrid'); $('hubLevelsLbl').textContent='動き方を選んではじめる';
-    const N=MOVE_PRESETS.length;
-    lv.innerHTML=MOVE_PRESETS.map((p,i)=>`<button class="brbtn mvbtn" data-i="${i}" style="--lc:hsl(${215-Math.round(i*180/Math.max(1,N-1))},62%,44%)">${p.n}</button>`).join('');
-    lv.querySelectorAll('.brbtn').forEach(b=>b.onclick=()=>{ LVNOW=null; const ly=lyRead(); runMove({...MOVE_BASE, rounds:5, dur:40, ...MOVE_PRESETS[+b.dataset.i].cfg}); LY_NEXT=ly; });
+    lv.classList.add('brgrid'); 
+    lv.innerHTML=MOVE_PRESETS.map((p,i)=>`<button class="bropt mvbig" data-i="${i}"><span class="bt"><i></i><i></i><i></i><i></i></span><span class="tx">${p.n}${ICON.chev}</span></button>`).join('');
+    lv.querySelectorAll('.bropt').forEach(b=>b.onclick=()=>{ LVNOW=null; const ly=lyRead(); runMove({...MOVE_BASE, rounds:5, dur:40, ...MOVE_PRESETS[+b.dataset.i].cfg}); LY_NEXT=ly; });
     trainerOpen(false,t); return;
   }
   if(t==='kz'){   // 2026-11-20 持ち主の依頼：部位とテンポの動きを選んで、テンポの丸ボタンですぐ始まる
     $('hubLevelsWrap').style.display='block'; $('trainerHead').style.display='flex'; $('customLbl').style.display='none';
-    lv.classList.add('brgrid'); $('hubLevelsLbl').textContent='選んではじめる';
+    lv.classList.add('brgrid'); $('hubLevelsLbl').textContent='部位とテンポ';
     const sx=$('hubLevelsSex');
     sx.innerHTML=`<div class="seg singsex rxside" id="kzPartSeg">${Object.keys(KZ_SEL).map(k=>`<button data-v="${k}" class="${kzPartPref()===k?'on':''}">${KZ_SEL[k]}</button>`).join('')}</div>
       <div class="seg singsex" id="kzTempoSeg">${Object.keys(KZ_TEMPO).map(k=>`<button data-v="${k}" class="${kzTempoPref()===k?'on':''}">${KZ_TEMPO[k]}</button>`).join('')}</div>`;
     [['kzPartSeg','kz-part'],['kzTempoSeg','kz-tempo']].forEach(([id,key])=>{ const g=$(id); g.querySelectorAll('button').forEach(b=>b.onclick=()=>{ setSave(key,b.dataset.v); g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b)); }); });
-    const N=KZ_PRESETS.length;
-    lv.innerHTML=KZ_PRESETS.map((v,i)=>`<button class="brbtn" data-b="${v}" style="--lc:hsl(${215-Math.round(i*180/(N-1))},62%,44%)">${v}</button>`).join('');
-    lv.querySelectorAll('.brbtn').forEach(b=>b.onclick=()=>runKz({...KZ_DEF, words:kzWordsOf(kzPartPref()), tempo:kzTempoPref(), bpm:+b.dataset.b}));
+    lv.innerHTML=KZ_PRESETS.map(v=>`<button class="bropt" data-b="${v}">${v}</button>`).join('');
+    lv.querySelectorAll('.bropt').forEach(b=>b.onclick=()=>runKz({...KZ_DEF, words:kzWordsOf(kzPartPref()), tempo:kzTempoPref(), bpm:+b.dataset.b}));
     trainerOpen(false,t); return;
   }
   if(t==='relax'){   // 2026-11-19 持ち主の依頼：部位を選んで、抜き方の丸ボタンですぐ始まる
     $('hubLevelsWrap').style.display='block'; $('trainerHead').style.display='flex'; $('customLbl').style.display='none';
-    lv.classList.add('brgrid'); $('hubLevelsLbl').textContent='選んではじめる';
+    lv.classList.add('brgrid'); $('hubLevelsLbl').textContent='部位';
     const sx=$('hubLevelsSex');
-    sx.innerHTML=`<div class="seg singsex rxside">${Object.keys(RELAX_SIDES).map(k=>`<button data-v="${k}" class="${relaxSidePref()===k?'on':''}">${RELAX_SIDES[k]}</button>`).join('')}</div>`;
+    sx.innerHTML=`<div class="parts">${Object.keys(RELAX_SIDES).map(k=>`<button data-v="${k}" class="${relaxSidePref()===k?'on':''}"><svg aria-hidden="true" viewBox="0 8 112 44" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${PARTS[k]}</svg><span>${RELAX_SIDES[k]}</span></button>`).join('')}</div><div class="seclbl">力を抜く長さ</div>`;
     sx.querySelectorAll('button').forEach(b=>b.onclick=()=>{ setSave('relax-side',b.dataset.v); sx.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b)); });
-    const N=RELAX_PRESETS.length;
-    lv.innerHTML=RELAX_PRESETS.map((r,i)=>`<button class="brbtn" data-r="${r}" style="--lc:hsl(${215-Math.round(i*180/(N-1))},62%,44%)">${r?r+'秒':'ふっと'}</button>`).join('');
-    lv.querySelectorAll('.brbtn').forEach(b=>b.onclick=()=>runRelax({...RELAX_DEF, side:relaxSidePref(), rel:+b.dataset.r}));
+    lv.innerHTML=RELAX_PRESETS.map(r=>`<button class="bropt rdur" data-r="${r}">${r?`<b>${r}</b>秒`:'<b class="w">ふっと</b>'}</button>`).join('');
+    lv.querySelectorAll('.bropt').forEach(b=>b.onclick=()=>runRelax({...RELAX_DEF, side:relaxSidePref(), rel:+b.dataset.r}));
     trainerOpen(false,t); return;
   }
   if(t==='breath'){
     $('hubLevelsWrap').style.display='block'; $('trainerHead').style.display='flex'; $('customLbl').style.display='none'; $('hubLevelsSex').innerHTML='';
-    const N=BREATH_PRESETS.length;
-    lv.innerHTML=BREATH_PRESETS.map((p,i)=>`<button class="brbtn" data-i="${i}" style="--lc:hsl(${215-Math.round(i*180/(N-1))},62%,44%)">${breathPat(p)}</button>`).join('');
-    lv.querySelectorAll('.brbtn').forEach(b=>b.onclick=()=>runBreath({...BREATH_DEF, ...BREATH_PRESETS[+b.dataset.i]}));
+    lv.innerHTML=BREATH_PRESETS.map((p,i)=>`<button class="bropt brow" data-i="${i}">${[['吐く',p.out],['止める',p.hold],['吸う',p.in]].map(x=>`<span><i>${x[0]}</i><b>${x[1]}</b>秒</span>`).join('')}</button>`).join('');
+    lv.querySelectorAll('.bropt').forEach(b=>b.onclick=()=>runBreath({...BREATH_DEF, ...BREATH_PRESETS[+b.dataset.i]}));
     trainerOpen(false,t); return;
   }
   $('hubLevelsWrap').style.display=isL?'block':'none';
   $('trainerHead').style.display=isL?'flex':'none';
   $('customLbl').style.display=isL?'none':'block';
   if(!isL){ trainerOpen(true,t); return; }
-  $('quickTitle').textContent='設定なしで始める';
-  $('quickStart').textContent='トレーニング開始';
+  $('quickStart').textContent=`レベル${recNext(t)} から始める`;
   $('quickExtra').innerHTML='';
   const sx=$('hubLevelsSex');
   sx.innerHTML = t==='sing' ? `<div class="seg singsex">${Object.keys(SING_SEX).map(k=>`<button data-v="${k}" class="${singSexPref()===k?'on':''}">${SING_SEX[k]}</button>`).join('')}</div>` : '';
   sx.querySelectorAll('button').forEach(b=>b.onclick=()=>{ singSexSet(b.dataset.v); sx.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b)); });
   const N=LEVELS[t].length;
-  lv.innerHTML=LEVELS[t].map((L,i)=>`<button class="lvbtn${i===N-1?' hard':''}" data-lv="${i+1}" style="--lc:hsl(${215-Math.round(i*216/(N-1))},70%,44%)" title="${L.t}">
-      <span class="lvn">${i===N-1?'難問':'Lv.'+(i+1)}</span></button>`).join('');
+  const cl=recOf(t);
+  lv.innerHTML=LEVELS[t].map((L,i)=>`<button class="lvbtn${i===N-1?' hard':''}" data-lv="${i+1}"><span class="lvn">${i===N-1?'難問':i+1}</span>${cl.includes(i+1)?`<span class="dn" aria-label="クリア">${ICON.check}</span>`:''}</button>`).join('');
   lv.querySelectorAll('.lvbtn').forEach(b=>b.onclick=()=>levelStart(t,+b.dataset.lv));
   trainerOpen(false,t);
 }
@@ -1526,6 +1667,10 @@ function openSettings(){
       <div class="row"><span class="lbl">画面の明るさ</span>${segH('sTheme',[{v:'auto',l:'端末に合わせる'},{v:'light',l:'明るい'},{v:'dark',l:'暗い'}],setPref('theme','auto'))}</div>
     </div>
     <div class="card pad">
+      <div class="row"><span class="lbl">記録をのこす</span><button class="toggle${recOn()?' on':''}" id="recToggle" aria-label="記録をのこす"></button></div>
+      <div class="row"><span class="lbl">記録をはじめから</span><button class="btn quiet" id="recReset" style="width:auto;padding:0 20px;min-height:48px">消す</button></div>
+    </div>
+    <div class="card pad">
       <div class="row"><span class="lbl">プロジェクターに映す</span><button class="toggle${projPref()?' on':''}" id="projToggle"></button></div>
       <div class="hint" style="margin-top:4px">黒い背景で大きく表示します（Mac では全画面に）。壁や床に映すときにオンにします。「丸タッチ」はいつも黒い全画面で映ります。</div>
     </div>`;
@@ -1536,30 +1681,75 @@ function openSettings(){
   pickSeg('sVolSfx',v=>{ setSave('vol-sfx',v); audioOn(); const t=now()+0.03; SND.accent(t); SND.click(t+0.45); SND.click(t+0.9); });
   pickSeg('sTheme',v=>{ setSave('theme',v); themeApply(v); });
   $('projToggle').onclick=()=>projSet(!document.body.classList.contains('proj'),true);
+  $('recToggle').onclick=()=>{ const on=$('recToggle').classList.toggle('on'); setSave('rec',on?'on':'off'); };
+  $('recReset').onclick=e=>{ const b=e.currentTarget; if(b.dataset.ask){ try{ localStorage.removeItem('notore-clear'); localStorage.removeItem('notore-day'); }catch(_){} b.textContent='消しました'; delete b.dataset.ask; } else { b.dataset.ask=1; b.textContent='本当に消す'; } };
   voiceRowRender();
   show('settings','設定','');
 }
 $('setBtn').innerHTML=ICON.gear+'<span>設定</span>';
 $('setBtn').onclick=openSettings;
 function goHome(){
-  const box=$('homeList'); box.innerHTML='';
-  const lbl=txt=>{ const d=document.createElement('div'); d.className='seclbl homelbl'; d.textContent=txt; box.appendChild(d); };
-  const item=(t,badge,cls)=>{
-    const T=TRAININGS[t];
-    const b=document.createElement('button');
-    b.className='menu'+(cls?' '+cls:'');
-    b.innerHTML=`<span class="ico">${ICON[T.icon]}</span>
-      <span class="t"><h2>${T.name}${badge?`<span class="lvbadge">${badge}</span>`:''}</h2></span>
-      <span class="chev">${ICON.chev}</span>`;
-    b.onclick=()=>openHub(t);
-    box.appendChild(b);
-  };
-  lbl('まずはウォーミングアップ'); item('breath','','warm'); item('relax','','warm');
-  lbl('トレーニング'); LEVEL_TRAININGS.forEach(t=>item(t,t==='move'?'':`Lv.1〜${lvMax(t)}`));   // リズム運動はレベルなし
-  item('kz','');                                                                                    // 滑舌はレベルなし（2026-11-20）
-  lbl('開発中'); ['spot','step'].forEach(t=>item(t,'','dev'));
-  show('home','NoTore','脳のトレーニング');
-  curTrain=null;
+  curTrain=null; LVNOW=null;
+  const box=$('homeList'), nm={arrow:'方向<small>トレーニング</small>',ear:'音感<small>トレーニング</small>',sing:'発声<small>トレーニング</small>'};
+  const lvat=t=>{ if(!recOn()||!LEVELS[t]||t==='move') return ''; const n=recOf(t).length; return n?`<span class="lvat" aria-label="クリア">${n}/${lvMax(t)}</span>`:''; };
+  box.innerHTML=goalHtml(true)+
+    `<div class="hwarm">${['breath','relax'].map(t=>`<button data-t="${t}">${art(t,48,'#fff','#4F87CB')}<span>${TRAININGS[t].name}</span></button>`).join('')}</div>`+
+    `<div class="hgrid">${[...LEVEL_TRAININGS,'kz'].map(t=>`<button data-t="${t}"><span class="r1">${art(t,44)}${lvat(t)}</span><span>${nm[t]||TRAININGS[t].name}</span></button>`).join('')}</div>`+
+    `<div class="hdev">${['spot','step'].map(t=>`<button data-t="${t}">${TRAININGS[t].name}</button>`).join('')}</div>`;
+  box.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>openHub(b.dataset.t));
+  goalBind(box);
+  show('home','NoTore','');
+}
+
+/* ============================================================
+   記録とノルマ（2026-12-22 持ち主の依頼：身内に渡しても、レベルが上がる楽しさ・ノルマ何％・あと何個が分かるように）
+   端末の中だけに持つ。鍵はかけない（どのレベルもいつでも選べる）。設定の「記録をのこす」で切れる（トレーナーが何人にも使う端末用）
+   ============================================================ */
+const GOAL=3;                                         // 1日のノルマ（やり切った種目の数）
+const recOn=()=>setPref('rec','on')==='on';
+const recGet=(k,d)=>{ try{ return JSON.parse(localStorage.getItem('notore-'+k))||d; }catch(e){ return d; } };
+const recKey=t=>t==='sing'?'sing-'+singSexPref():t;   // 発声は男性・女性で別
+const recOf=t=>recOn()?(recGet('clear',{})[recKey(t)]||[]):[];
+const recNext=t=>Math.min(lvMax(t),Math.max(0,...recOf(t))+1);
+function recClear(t,lv){ if(!recOn()) return false; const c=recGet('clear',{}), k=recKey(t), a=c[k]||[]; if(a.includes(lv)) return false; c[k]=[...a,lv].sort((x,y)=>x-y); setSave('clear',JSON.stringify(c)); return true; }
+const dayStr=()=>{ const d=new Date(); return [d.getFullYear(),d.getMonth()+1,d.getDate()].join('-'); };
+const dayGet=()=>{ const d=recGet('day',{}); return d.d===dayStr()?d:{d:dayStr(),l:[]}; };
+function dayAdd(t){ if(!recOn()) return; const d=dayGet(); d.l.push(t); setSave('day',JSON.stringify(d)); }
+// つぎの1つ：今日まだやっていない種目を先に、その中で進みの少ないものから
+function goalNext(){
+  const seen=dayGet().l, ks=['num','stroop','mem','card','arrow','hands','ear'];
+  const t=ks.map((k,i)=>[seen.filter(x=>x===k).length*100+recOf(k).length*10/lvMax(k)+i/100,k]).sort((a,b)=>a[0]-b[0])[0][1];
+  return {t,lv:recNext(t)};
+}
+function goalHtml(){
+  if(!recOn()) return '';
+  const n=dayGet().l.length, p=Math.min(100,Math.round(n/GOAL*100)), R=30, C=2*Math.PI*R, x=goalNext();
+  return `<div class="goal${n>=GOAL?' full':''}"><div class="gr"><svg viewBox="0 0 68 68" aria-hidden="true"><circle class="gt" cx="34" cy="34" r="${R}"/><circle class="gb" cx="34" cy="34" r="${R}" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-p/100)}"${p?'':' style="opacity:0"'}/></svg><div class="gp"><span>${p}<small>%</small></span></div></div>
+    <div class="gx">今日のノルマ<b>${n>=GOAL?'達成！':`あと${GOAL-n}つ`}</b></div>
+    <button class="go" data-go="${x.t}" data-lv="${x.lv}"><small>${TRAININGS[x.t].name}</small>レベル${x.lv} ▶</button></div>`;
+}
+function goalBind(box){ const b=box.querySelector('[data-go]'); if(b) b.onclick=()=>{ curTrain=b.dataset.go; levelStart(curTrain,+b.dataset.lv); }; }
+// プレイ中の帯：点のつくものは「あと○問でクリア」、時間のものは「あと○秒」
+const singTasksOf=l=>SING_LV[singSexPref()][(l||1)-1].tasks.length;
+const NORMA={num:['nHits',c=>Math.ceil(c.total*2/3)], mem:['wHits',c=>Math.ceil(c.total*.8)], ear:['eHits',()=>6], sing:['gHits',c=>Math.ceil((singTasksOf(c.lvl)||4)*.75)]};
+const NORMA_T={playArrow:['aClock','aVeil'],playStroop:['sClock','sVeil'],playHands:['hClock','hVeil'],playCard:['cLeft','cVeil']};
+function normaTick(){
+  const el=$('norma'); if(!el) return;
+  const id=document.body.dataset.scr||'', L=LVNOW&&LEVELS[LVNOW.t]&&LEVELS[LVNOW.t][LVNOW.lv-1];
+  let p=null, tx='';
+  if(L && id.startsWith('play')){
+    const s=NORMA[LVNOW.t];
+    if(s){ const need=s[1](L.cfg), got=+$(s[0]).textContent||0; p=Math.min(1,got/need); tx=got>=need?'クリア！':`クリアまで${need-got}問`; }
+    else if(NORMA_T[id] && !L.cfg.mathQ && L.cfg.dur){ const c=$(NORMA_T[id][0]).textContent, left=+c; if(!isNaN(left)&&c!==''){ p=Math.min(1,Math.max(0,1-left/L.cfg.dur)); tx=''; } }
+  }
+  el.classList.toggle('on',p!==null); if(p===null) return;
+  el.classList.toggle('ok',p>=1); el.querySelector('i').style.width=p*100+'%'; const b=el.querySelector('b'); if(b.textContent!==tx) b.textContent=tx;
+}
+setInterval(normaTick,250);
+function confetti(){
+  const d=document.createElement('div'); d.className='conf'; const cs=['#F5D88A','#2C6BB8','#9ABDE2','#e9b94a'];
+  d.innerHTML=Array.from({length:46},(_,i)=>`<i style="left:${Math.random()*100}%;background:${cs[i%4]};--d:${1.8+Math.random()*1.6}s;--l:${Math.random()*.5}s;--x:${Math.random()*120-60}px;--r:${Math.random()*900-450}deg"></i>`).join('');
+  document.body.appendChild(d); setTimeout(()=>d.remove(),4200);
 }
 
 /* ============================================================
@@ -1587,7 +1777,8 @@ function openHub(t){
   $('quickDesc').textContent=QUICK_DESC[t];
   if(t==='card') flashKindUI(flashKindPref());
   if(LEVEL_TRAININGS.includes(t)){ const qe=$('quickExtra').firstElementChild; if(qe && t==='mem') $('hubCustom').prepend(qe); }
-  else { $('quickTitle').textContent='設定なしで始める'; $('quickStart').textContent='トレーニング開始'; }
+  else $('quickStart').textContent='設定なしで始める';
+  $('hubTtl').textContent=T.name; $('hubIco').innerHTML=art(t,72);
   levelHubRender(t);
   if(t==='ear'||t==='sing') pianoLoad();
   show('hub',T.name,'');
@@ -1595,7 +1786,7 @@ function openHub(t){
 $('quickStart').onclick=()=>{
   if(!curTrain) return;
   if(LEVEL_TRAININGS.includes(curTrain)){                        // はじめての方：呼吸（1分）→ レベル1
-    levelStart(curTrain,1);
+    levelStart(curTrain,recNext(curTrain));
     return;
   }
   LVNOW=null; startAuto(curTrain);
@@ -2329,7 +2520,7 @@ function runArrow(cfg){
   const anti=sh.slice(half).sort((a,b)=>idx(a)-idx(b));
   A={cfg, go, anti, pool:palette, set:1, count:0, last:null, stops:[], m:null, ai:0, mres:[]};
   $('aArrow').innerHTML=BIG_ARROW;
-  $('aField').classList.toggle('math',!!cfg.math);
+  $('aField').classList.toggle('math',!!cfg.math); $('aField').classList.toggle('colr',cfg.rule==='color');
   $('aNum').style.display=cfg.math?'block':'none'; $('aNum').textContent='';
   $('aSetLbl').textContent='セット';
   $('aSet').textContent=`1/${cfg.sets}`;
@@ -3728,9 +3919,9 @@ function bStep(i,T,pre,extra){
     $('bPhase').textContent=st.n; $('bNum').textContent = mode==='up' ? 0 : D;
     const bub=$('bBub');
     bub.className='bub '+st.k;
-    bFigShow(st.k);
+    bFigShow(st.k); $('bSeg').querySelectorAll('span').forEach(s=>{ s.classList.toggle('on',s.dataset.k===st.k); s.style.display=s.dataset.k==='hold'&&!cfg.hold?'none':''; });
     bub.style.transition=`transform ${D}s linear`;
-    if(st.k==='out') bub.style.transform='scale(.52)';
+    if(st.k==='out') bub.style.transform='scale(.76)';
     else if(st.k==='in') bub.style.transform='scale(1)';
     const nx=B.steps[(i+1)%B.steps.length];
     if(B.total-(now()-B.t0)>0) $('bNext').textContent=`次：${nx.n}（${nx.d}秒）`;
@@ -5822,6 +6013,7 @@ function finish(r){
         ${l.ok?'':`<span class="qb tnum">${l.ans||'—'}</span>`}${l.q?`<button class="qplay" data-i="${i}" aria-label="聴く">♪</button>`:''}</div>`).join('')
     : '';
   $('qlist').querySelectorAll('.qplay').forEach(b=>b.onclick=()=>earReview(r.log[+b.dataset.i].q));
+  if(r.title!=='途中で終了') dayAdd({grid:'stroop',voice:'stroop'}[r.type]||r.type);
   show('results','結果', TYPE_NAME[r.type]||'');
   levelResult(r);
 }
