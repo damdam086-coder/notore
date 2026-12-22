@@ -775,7 +775,7 @@ body[data-scr=home] .topbar h1{font-size:27px} body[data-scr=home] .topbar .sub,
 .hgrid{display:grid;grid-template-columns:1fr 1fr;margin-top:4px!important}
 .hgrid button{height:88px;padding:10px 4px 9px 2px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;border:0;border-bottom:1px solid var(--line);background:none;font-size:17px;font-weight:700;line-height:1.2;white-space:nowrap;cursor:pointer;color:var(--text)}
 .hgrid button:nth-child(odd){border-right:1px solid var(--line)} .hgrid button:nth-child(even){padding-left:18px}
-.hgrid button:nth-last-child(-n+2){border-bottom:0}
+.hgrid button:last-child,.hgrid button:nth-last-child(2):nth-child(odd){border-bottom:0} .hgrid button:last-child:nth-child(odd){grid-column:1/-1;border-right:0}
 .hgrid .r1{display:flex;justify-content:space-between;align-items:center;width:100%;padding-right:12px}
 .hgrid .lvat{font-family:var(--serif);font-size:19px;color:var(--accent-d)} .hgrid small{font-size:14px;font-weight:500}
 .hdev{display:flex;gap:4px;border-top:1px solid var(--line);padding-top:4px}
@@ -1694,8 +1694,8 @@ function goHome(){
   const lvat=t=>{ if(!recOn()||!LEVELS[t]||t==='move') return ''; const n=recOf(t).length; return n?`<span class="lvat" aria-label="クリア">${n}/${lvMax(t)}</span>`:''; };
   box.innerHTML=goalHtml(true)+
     `<div class="hwarm">${['breath','relax'].map(t=>`<button data-t="${t}">${art(t,48,'#fff','#4F87CB')}<span>${TRAININGS[t].name}</span></button>`).join('')}</div>`+
-    `<div class="hgrid">${[...LEVEL_TRAININGS,'kz'].map(t=>`<button data-t="${t}"><span class="r1">${art(t,44)}${lvat(t)}</span><span>${nm[t]||TRAININGS[t].name}</span></button>`).join('')}</div>`+
-    `<div class="hdev">${['spot','step'].map(t=>`<button data-t="${t}">${TRAININGS[t].name}</button>`).join('')}</div>`;
+    `<div class="hgrid">${[...LEVEL_TRAININGS.filter(t=>t!=='sing'),'kz'].map(t=>`<button data-t="${t}"><span class="r1">${art(t,44)}${lvat(t)}</span><span>${nm[t]||TRAININGS[t].name}</span></button>`).join('')}</div>`+
+    `<div class="hdev">${['spot','sing','step'].map(t=>`<button data-t="${t}">${TRAININGS[t].name}</button>`).join('')}</div>`;
   box.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>openHub(b.dataset.t));
   goalBind(box);
   show('home','NoTore','');
@@ -6054,7 +6054,7 @@ goHome();
    Version check — 古い保存済みの画面が出ていたら、新しい版に切り替える
    （GitHub Pages は更新後しばらく古い版を返すことがあるため）
    ============================================================ */
-const APP_VER='2026-12-22 10:52';   // 更新のたびにこの日時を書き換える
+const APP_VER='2026-12-22 11:39';   // 更新のたびにこの日時を書き換える
 $('appVer').textContent='更新 '+APP_VER;
 let VER_AT=Date.now();
 function checkVer(){
